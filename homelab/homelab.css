@@ -1,0 +1,135 @@
+/* Homelab architecture page: light pastel diagram (matches the Canva design), dark mode included. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbfd; --ink: #111827; --sub: #4b5563; --muted: #6b7280; --line: #9aa3b2; --card: #ffffff;
+  --panel-dev: #f2fbf5;  --panel-dev-b: #cdebd7;
+  --panel-net: #f5f6ff;  --panel-net-b: #d9dcf7;
+  --panel-srv: #fbf7ff;  --panel-srv-b: #e6daf7;
+  --panel-dat: #f2f8fd;  --panel-dat-b: #d3e5f3;
+  /* card families: fill / border / icon */
+  --green: #e7f6ec; --green-b: #7cc496; --green-i: #2f9e5b;
+  --indigo: #eceeff; --indigo-b: #8c93e8; --indigo-i: #4250af;
+  --orange: #fff1e4; --orange-b: #f2a35e; --orange-i: #e06f12;
+  --grey: #f1f3f6;  --grey-b: #a7afbc;  --grey-i: #374151;
+  --pink: #fdebf3;  --pink-b: #ee93ba;  --pink-i: #db2777;
+  --sky: #e6f6fd;   --sky-b: #62bee6;   --sky-i: #0284c7;
+  --violet: #f1ebff; --violet-b: #a88bf2; --violet-i: #7c3aed;
+  --red: #fdeded;   --red-b: #e59393;   --red-i: #b4232a;
+  --amber: #fff6e0; --amber-b: #edb94b; --amber-i: #c26a04;
+  --teal: #e4f7f3;  --teal-b: #5cc2ac;  --teal-i: #0f8f72;
+  --blue: #e8f2fb;  --blue-b: #7eb1dc;  --blue-i: #1d6fb8;
+  --ext: #ffffff;   --ext-b: #b5bcc8;   --ext-i: #374151;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1017; --ink: #eef0f4; --sub: #b4bac6; --muted: #8d95a3; --line: #6b7484; --card: #161b24;
+    --panel-dev: #0f1913; --panel-dev-b: #24412f;
+    --panel-net: #11131f; --panel-net-b: #2b2f52;
+    --panel-srv: #15111d; --panel-srv-b: #3a2d55;
+    --panel-dat: #0f151c; --panel-dat-b: #23384c;
+    --green: #13251a; --indigo: #181b33; --orange: #2a1c10; --grey: #1b1f27; --pink: #2a1420;
+    --sky: #0f2430; --violet: #1e1630; --red: #2b1515; --amber: #2a2210; --teal: #0f2622; --blue: #122030; --ext: #161b24;
+    --grey-i: #c9ced8; --ext-i: #c9ced8; --indigo-i: #8f99ff; --red-i: #ff7b7b;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; padding: 28px 16px 56px; }
+.wrap { max-width: 1400px; margin: 0 auto; }
+a { color: inherit; text-underline-offset: 3px; }
+.back { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--muted); text-decoration: none; }
+.back:hover, .back:focus-visible { color: var(--ink); text-decoration: underline; }
+
+/* ---------- header ---------- */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 14px 0 28px; }
+.head h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+.head p { margin: 0; color: var(--muted); max-width: 70ch; }
+.badge { display: flex; align-items: center; gap: 14px; flex: none; }
+.badge strong { display: block; font-size: 34px; line-height: 1; }
+.badge span { font-size: 13px; color: var(--muted); }
+.badge svg.tux { width: 70px; height: 83px; }
+
+/* ---------- diagram (desktop) ---------- */
+.diagram { position: relative; display: grid;
+  grid-template-columns: minmax(190px, 0.9fr) minmax(200px, 0.95fr) minmax(215px, 1fr) minmax(185px, 0.85fr) minmax(215px, 1fr);
+  grid-template-rows: 34px repeat(11, 68px);
+  column-gap: 44px; row-gap: 16px; padding: 18px 18px 22px; }
+.diagram > svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+
+.panel { border: 1px solid; border-radius: 18px; margin: -14px -16px -16px; z-index: 0; }
+.panel.dev { grid-column: 1; grid-row: 1 / -1; background: var(--panel-dev); border-color: var(--panel-dev-b); }
+.panel.net { grid-column: 2; grid-row: 1 / -1; background: var(--panel-net); border-color: var(--panel-net-b); }
+.panel.srv { grid-column: 3 / 5; grid-row: 1 / -1; background: var(--panel-srv); border-color: var(--panel-srv-b); }
+.panel.dat { grid-column: 5; grid-row: 1 / -1; background: var(--panel-dat); border-color: var(--panel-dat-b); }
+.colhead { grid-row: 1; z-index: 2; align-self: center; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
+.colhead svg { width: 20px; height: 20px; color: #e95420; }
+
+.node { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 10px 12px; border: 1.6px solid var(--b); border-radius: 12px; background: var(--f); }
+.node.pill { border-radius: 32px; }
+.node.store { border-radius: 18px; }
+.node .ic { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--b); color: var(--i); }
+.node .ic svg { width: 22px; height: 22px; }
+.node b { display: block; font-size: 14.5px; line-height: 1.25; }
+.node small { display: block; font-size: 12px; line-height: 1.35; color: var(--sub); }
+.node.dashed { border-style: dashed; }
+.node.note { background: transparent; border: 1.4px dashed var(--line); align-items: flex-start; flex-direction: column; gap: 4px; color: var(--sub); }
+.node.note b { display: flex; align-items: center; gap: 8px; color: var(--sub); }
+.node.note svg { width: 18px; height: 18px; }
+.node .conn { display: none; }
+
+.f-green  { --f: var(--green);  --b: var(--green-b);  --i: var(--green-i); }
+.f-indigo { --f: var(--indigo); --b: var(--indigo-b); --i: var(--indigo-i); }
+.f-orange { --f: var(--orange); --b: var(--orange-b); --i: var(--orange-i); }
+.f-grey   { --f: var(--grey);   --b: var(--grey-b);   --i: var(--grey-i); }
+.f-pink   { --f: var(--pink);   --b: var(--pink-b);   --i: var(--pink-i); }
+.f-sky    { --f: var(--sky);    --b: var(--sky-b);    --i: var(--sky-i); }
+.f-violet { --f: var(--violet); --b: var(--violet-b); --i: var(--violet-i); }
+.f-red    { --f: var(--red);    --b: var(--red-b);    --i: var(--red-i); }
+.f-amber  { --f: var(--amber);  --b: var(--amber-b);  --i: var(--amber-i); }
+.f-teal   { --f: var(--teal);   --b: var(--teal-b);   --i: var(--teal-i); }
+.f-blue   { --f: var(--blue);   --b: var(--blue-b);   --i: var(--blue-i); }
+.f-ext    { --f: var(--ext);    --b: var(--ext-b);    --i: var(--ext-i); }
+
+/* wires drawn by homelab.js */
+.wires path { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wires path.ext { stroke-dasharray: 6 5; }
+.tag { position: absolute; z-index: 3; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; line-height: 1;
+  padding: 4px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--panel-net-b); color: var(--muted); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 22px 4px 0; font-size: 13px; color: var(--sub); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; border: 1.4px solid var(--b); background: var(--f); }
+
+/* ---------- details below the diagram ---------- */
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 44px; }
+.card { border: 1px solid var(--panel-srv-b); border-radius: 16px; padding: 18px 20px; background: var(--card); }
+.card h2 { display: flex; align-items: center; gap: 10px; font-size: 17px; margin: 0 0 8px; }
+.card h2 svg { width: 22px; height: 22px; color: var(--i, var(--violet-i)); }
+.card p, .card li { color: var(--sub); font-size: 14.5px; }
+.card p { margin: 0 0 8px; }
+.card ol, .card ul { margin: 0; padding-left: 20px; }
+.card li { margin: 3px 0; }
+.card code { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--grey); padding: 1px 5px; border-radius: 5px; color: var(--ink); }
+.foot { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+/* ---------- smaller screens: the diagram becomes a stacked flow ---------- */
+@media (max-width: 1260px) {
+  .diagram { display: block; padding: 0; }
+  .diagram > svg.wires, .tag, .panel { display: none; }
+  .colhead { margin: 26px 2px 10px; font-size: 12px; }
+  .colhead.first { margin-top: 4px; }
+  .node { margin: 0 0 10px; align-items: flex-start; }
+  .node .conn { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .node .conn::before { content: "→ "; }
+  .head { flex-direction: column-reverse; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  body { padding: 18px 16px 40px; font-size: 14px; }
+  .badge strong { font-size: 28px; }
+  .badge svg.tux { width: 56px; height: 66px; }
+}
+@media print { .diagram > svg.wires { display: block; } }
