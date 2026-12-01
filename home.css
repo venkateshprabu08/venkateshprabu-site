@@ -173,8 +173,19 @@ mark.hl {
 .flip[aria-pressed="true"] .flip-inner { transform: rotateY(180deg) rotate(-2.5deg); }
 .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .face.front { background: #fff; padding: 16px 16px 0; box-shadow: var(--shadow), 0 0 0 1px rgba(31, 27, 22, .06); }
-.face.front .photo { aspect-ratio: 1; width: 100%; overflow: hidden; }
-.face.front .photo svg { width: 100%; height: 100%; }
+.face.front .photo {
+  position: relative; display: block;
+  aspect-ratio: 1; width: 100%; overflow: hidden;
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, #fff 0 42%, #cdebe4 100%);
+}
+/* show head to waist; multiply turns the image's white backdrop into the mint glow behind it
+   (the glow is white where he stands, so his face keeps its colours) */
+.face.front .photo img {
+  display: block; width: 125%; max-width: none; height: auto;
+  margin: -2.4% 0 0 -12.5%;
+  mix-blend-mode: multiply;
+}
+.face.front .photo .photo-doodles { position: absolute; inset: 0; width: 100%; height: 100%; }
 .face.front .caption { display: block; text-align: center; font: 700 28px/1 var(--hand); padding: 18px 0 22px; }
 .face.back {
   transform: rotateY(180deg);
