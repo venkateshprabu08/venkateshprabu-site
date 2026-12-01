@@ -4,177 +4,343 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venkatesh Prabu</title>
-  <meta name="description" content="Venkatesh Prabu: self-hosting, homelab and web projects.">
+  <meta name="description" content="Venkatesh Prabu: Linux homelab, self-hosting and AI. I turned an old desktop into my own home server.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:title" content="Venkatesh Prabu">
+  <meta property="og:description" content="Linux homelab, self-hosting and AI. I turned an old desktop into my own home server.">
+  <meta property="og:url" content="https://venkateshprabu.me/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/home.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/home.js" defer></script>
 </head>
 <body>
-<pre class="tux" aria-label="Tux, the Linux penguin">    .--.
-   |o_o |
-   |:_/ |
-  //   \ \
- (|     | )
-/'\_   _/`\
-\___)=(___/</pre>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ubuntu" viewBox="0 0 24 24"><path fill="currentColor" d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol>
+<symbol id="i-docker" viewBox="0 0 24 24"><path fill="currentColor" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol>
+<symbol id="i-immich" viewBox="0 0 24 24"><path fill="currentColor" d="M11.9863.2695c-2.409 0-5.207 1.091-5.207 3.8946v.1523c1.3428.597 2.9347 1.6629 4.4121 2.9707 1.5713 1.3912 2.8374 2.8821 3.6524 4.2871 1.3997-2.5034 2.3358-5.4784 2.3476-7.373V4.164c0-2.8035-2.796-3.8946-5.205-3.8946m7.5117 4.4903c-.3778-.0081-.7747.0502-1.1914.1855-.0366.0118-.086.0278-.1445.0469-.1525 1.4611-.6756 3.304-1.4629 5.1133-.8373 1.9243-1.8627 3.5898-2.9472 4.7988 2.8132.558 5.9307.5273 7.7363-.0469.0126-.004.0246-.0065.0351-.0097 2.6665-.8666 2.84-3.8636 2.0957-6.1543-.6279-1.9332-2.081-3.89-4.121-3.9336m-14.996.039C2.4618 4.8424 1.0088 6.7973.3809 8.7305c-.7442 2.291-.5708 5.288 2.0957 6.1543l.1445.0468c.982-1.0926 2.4873-2.2761 4.1875-3.2773 1.8088-1.0646 3.619-1.808 5.207-2.1484-1.9483-2.1049-4.4884-3.9132-6.287-4.5098l-.0352-.0117c-.4167-.1354-.8136-.1936-1.1914-.1856m4.6718 6.7578c-2.6038 1.2025-5.1088 3.0598-6.2324 4.586l-.0215.0293c-1.6478 2.2683-.0272 4.7953 1.9219 6.211 1.9487 1.4159 4.8518 2.1765 6.5-.0919.0228-.0309.0536-.071.0898-.121-.7356-1.2717-1.396-3.0718-1.8222-4.9981-.4534-2.0492-.6023-4-.4356-5.6153m1.0723 3.338c.3387 2.8478 1.3315 5.8037 2.4355 7.3437l.0215.0293c1.6478 2.2683 4.551 1.5078 6.5.0918 1.9487-1.416 3.5697-3.943 1.9219-6.211-.0228-.0309-.0517-.073-.0879-.123-1.4367.3066-3.3522.3794-5.3164.1894-2.089-.2017-3.9895-.6623-5.4746-1.3203"/></symbol>
+<symbol id="i-pihole" viewBox="0 0 24 24"><path fill="currentColor" d="M4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968zM4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968z"/></symbol>
+<symbol id="i-tailscale" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-9 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6-6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 24a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm18 .5a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm9-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-3 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 5.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+<symbol id="i-cloudflare" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-portainer" viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0v1.023l-.01-.015-6.106 3.526H3.417v.751h5.359v3.638h1.942V5.284h1.786v10.416c.027 0 .54-.01.751.091V5.285h.531v10.608c.293.147.55.312.751.54V5.286h6.046v-.75h-1.267l-6.061-3.5V0zm0 1.87v2.664H7.889zm.751.031l4.56 2.633h-4.56zM9.142 5.285h1.21v1.686h-1.21zm-4.736 2.73v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm-2.19 2.171v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm2.18 0v1.951h1.942v-1.95zM4.36 12.43a3.73 3.73 0 00-.494 1.851c0 1.227.604 2.308 1.52 2.986.239-.064.477-.1.724-.11.1 0 .165.01.266.019.284-1.191 1.383-1.988 2.665-1.988.724 0 1.438.201 1.924.668.229-.476.302-1.007.302-1.575 0-.65-.165-1.292-.494-1.85zm4.828 3.16c-1.21 0-2.226.844-2.492 1.97a.922.922 0 00-.275-.009 2.559 2.559 0 00-2.564 2.556 2.565 2.565 0 003.096 2.5A2.579 2.579 0 009.233 24c.862 0 1.622-.43 2.09-1.081a2.557 2.557 0 004.186-1.97c0-.567-.193-1.099-.504-1.52a2.557 2.557 0 00-3.866-2.94 2.574 2.574 0 00-1.951-.898z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></symbol>
+<symbol id="i-images" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22H4a2 2 0 0 1-2-2V6" /><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /><circle cx="12" cy="8" r="2" /><rect width="16" height="16" x="6" y="2" rx="2" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-tux" viewBox="0 0 64 74"><ellipse cx="32" cy="44" rx="22" ry="27" fill="#1f1b16"/><ellipse cx="32" cy="50" rx="14" ry="19" fill="#fff"/><ellipse cx="32" cy="22" rx="15" ry="14" fill="#1f1b16"/><ellipse cx="26" cy="20" rx="4.2" ry="5" fill="#fff"/><ellipse cx="38" cy="20" rx="4.2" ry="5" fill="#fff"/><circle cx="27" cy="21" r="2" fill="#1f1b16"/><circle cx="37" cy="21" r="2" fill="#1f1b16"/><path d="M25 28 Q32 24 39 28 Q32 35 25 28z" fill="#f2a516"/><ellipse cx="20" cy="69" rx="10" ry="4.5" fill="#f2a516"/><ellipse cx="44" cy="69" rx="10" ry="4.5" fill="#f2a516"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-box-empty" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C 9 3.6, 17 4.6, 22 4 C 22.6 10, 21.4 16, 22 22 C 15 22.6, 9 21.4, 4 22 C 3.4 16, 4.6 10, 4 5 Z"/></symbol>
+<symbol id="i-box-half" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C 9 3.6, 17 4.6, 22 4 C 22.6 10, 21.4 16, 22 22 C 15 22.6, 9 21.4, 4 22 C 3.4 16, 4.6 10, 4 5 Z"/><path d="M7.5 18.5 18.5 7.5M7.5 13.5l6-6" stroke="#0b5e5a" stroke-width="2.6"/></symbol>
+</svg>
 
-<main>
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ whoami</div>
-<section class="box">
-  <h2>whoami</h2>
-  <h1 class="out">Venkatesh Prabu</h1>
-  <p class="out">B.E. Computer Science graduate, currently an <b>AI Developer Intern</b> at Infologia.
+<a class="skip" href="#main">Skip to content</a>
 
-I had an old desktop sitting unused, so I turned it into "linus", my own Linux home server. Now it streams my music, backs up my photos, blocks ads for the whole house and shows me live stats, all in Docker.
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Venkatesh Prabu, home"><svg viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg><span>venkatesh<span class="dot">.</span>prabu</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="/homelab/">Homelab</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-What I enjoy most is configuring Linux: tuning the system until a small machine gets the most out of every core, megabyte and disk it has.</p>
+<main id="main">
+
+<!-- ============ hero ============ -->
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="kicker"><span class="cap t-teal">Linux homelab</span><span class="cap t-lav">Self-hosting</span><span class="cap t-blue">AI intern</span></p>
+    <h1>Hi! I'm <mark class="hl">Venkatesh</mark><span class="sm">I make old machines do new tricks.</span></h1>
+    <p class="lead">B.E. Computer Science graduate, currently an <b>AI Developer Intern</b> at Infologia. I had an old desktop sitting unused, so I turned it into <b>linus</b>, my own Linux home server. Now it streams my music, backs up my photos, blocks ads for the whole house and shows me live stats, all in Docker.</p>
+    <p>What I enjoy most is configuring Linux: tuning the system until a small machine gets the most out of every core, megabyte and disk it has.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="#projects">Explore my work <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a class="btn btn-yel" href="#contact">Say hi</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <span class="tape teal" aria-hidden="true"></span>
+    <p class="flip-hint hand-note" aria-hidden="true">psst… the card flips!
+      <svg viewBox="0 0 64 40"><path d="M4 6 C 22 2, 44 8, 56 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M46 25 L56 30 L59 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+    <button class="flip" type="button" aria-pressed="false" aria-label="Flip the card to see my neofetch">
+      <span class="flip-inner">
+        <span class="face front">
+          <span class="photo">
+            <svg viewBox="0 0 300 300" role="img" aria-label="Drawn avatar with my initials, VP">
+              <defs><pattern id="av-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#0b5e5a" opacity=".25"/></pattern></defs>
+              <rect width="300" height="300" fill="#a8e0d7"/>
+              <rect width="300" height="300" fill="url(#av-dots)"/>
+              <circle cx="150" cy="156" r="98" fill="#fffdf7" stroke="#1f1b16" stroke-width="3"/>
+              <path d="M96 196 C 126 206, 176 206, 206 192" stroke="#f6dc4f" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <text x="150" y="193" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="124" fill="#1f1b16">VP</text>
+              <text x="26" y="54" font-family="JetBrains Mono, monospace" font-weight="600" font-size="26" fill="#0b5e5a">&gt;_</text>
+              <use href="#i-music" x="236" y="26" width="42" height="42" style="color:#5a3570"/>
+              <path d="M46 232 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z" fill="#f6dc4f" stroke="#1f1b16" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M232 262 c6 -10 16 -10 22 0 s16 10 22 0" fill="none" stroke="#8a2f48" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="caption">that's me! <span class="dim">(tap)</span></span>
+        </span>
+        <span class="face back term">
+          <span class="term-bar"><i></i><i></i><i></i><span>venkatesh@linus: ~</span></span>
+          <span class="term-body"><span class="p">$</span> neofetch
+<span class="y">   .--.     </span> <span class="p">venkatesh</span>@<span class="p">linus</span>
+<span class="y">  |o_o |    </span> <span class="d">---------------</span>
+<span class="y">  |:_/ |    </span> <span class="k">os</span>       B.E. CSE grad
+<span class="y"> //   \ \   </span> <span class="k">role</span>     AI Dev Intern
+<span class="y">(|     | )  </span> <span class="k">at</span>       Infologia
+<span class="y">/'\_   _/`\ </span> <span class="k">shell</span>    bash
+<span class="y">\___)=(___/ </span> <span class="k">uptime</span>   always tinkering
+             <span class="k">music</span>    lo-fi + white noise
+             <span class="k">learning</span> linux, python
+             <span class="swatches"><b style="background:#ff5f57"></b><b style="background:#febc2e"></b><b style="background:#28c840"></b><b style="background:#8ab4ff"></b><b style="background:#dccbea"></b><b style="background:#e9e6df"></b></span>
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></span>
+        </span>
+      </span>
+    </button>
+    <svg class="tux-peek" viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ cat about/how-i-work.txt</div>
-<section class="box">
-  <h2>how-i-work</h2>
-  <p class="out">spark      a sudden spark of interest starts most of my projects
-curious    I keep digging until I understand how it really works
-hands-on   I learn by building, breaking and fixing things myself</p>
+<!-- ============ stickers ============ -->
+<section class="wrap stack reveal" aria-label="Software running on my home server">
+  <p class="hand-note">stuff running on linus right now ↓</p>
+  <ul class="stickers">
+    <li><span class="sticker" style="--r:-5deg;--c:#E95420"><svg aria-hidden="true"><use href="#i-ubuntu"/></svg>Ubuntu</span></li>
+    <li><span class="sticker" style="--r:4deg;--c:#1D63ED"><svg aria-hidden="true"><use href="#i-docker"/></svg>Docker</span></li>
+    <li><span class="sticker" style="--r:-3deg;--c:#4250AF"><svg aria-hidden="true"><use href="#i-immich"/></svg>Immich</span></li>
+    <li><span class="sticker" style="--r:5deg;--c:#0b7bd6"><svg aria-hidden="true"><use href="#i-music"/></svg>Navidrome</span></li>
+    <li><span class="sticker" style="--r:-4deg;--c:#96060C"><svg aria-hidden="true"><use href="#i-pihole"/></svg>Pi-hole</span></li>
+    <li><span class="sticker" style="--r:3deg;--c:#13BEF9"><svg aria-hidden="true"><use href="#i-portainer"/></svg>Portainer</span></li>
+    <li><span class="sticker" style="--r:-6deg;--c:#242424"><svg aria-hidden="true"><use href="#i-tailscale"/></svg>Tailscale</span></li>
+    <li><span class="sticker" style="--r:4deg;--c:#F38020"><svg aria-hidden="true"><use href="#i-cloudflare"/></svg>Cloudflare</span></li>
+  </ul>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ ls -l projects/</div>
-<section class="box">
-  <h2>projects</h2>
-  <p class="out"><a href="/music/">music-streaming/</a>   <span class="dim">live demo</span>
-  Spotify-style music server with Navidrome, shared publicly through
-  Tailscale Funnel. Demo library of 214 licence-free tracks.
-  &gt; <a href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">open music demo</a>   <a href="/music/">read more</a>
+<!-- ============ projects ============ -->
+<section class="wrap section" id="projects">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Featured projects</h2>
+    <p class="sec-sub">Things I've built, broken and fixed again. Everything here runs on hardware I can touch.</p>
+  </div>
 
-<a href="/homelab/">homelab/</a>            <span class="dim">architecture</span>
-  The home server everything runs on. Details below.
-  &gt; <a href="/homelab/">view the architecture diagram</a>
+  <div class="proj-grid">
+    <article class="proj wide reveal" style="--r:-.4deg">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="term" aria-label="Terminal showing the homelab README">
+        <div class="term-bar"><i></i><i></i><i></i><span>vp@linus: ~/projects/homelab</span></div>
+<pre class="term-body"><span class="p">$</span> cat README
+<span class="k">host</span>       "linus", an old HP desktop
+           running Ubuntu Server 24.04
+<span class="k">cpu</span>        Intel Pentium J3710, 4 cores
+<span class="k">disk</span>       1 TB, SMART-checked weekly
+<span class="k">services</span>   Immich     <span class="d">photo + video backup</span>
+           Navidrome  <span class="d">music streaming</span>
+           Pi-hole    <span class="d">network-wide ad blocking</span>
+           Homepage   <span class="d">live CPU, RAM, disk stats</span>
+           Portainer  <span class="d">start/stop containers</span>
+<span class="k">access</span>     Tailscale private VPN,
+           nothing opened on the router
+<span class="k">security</span>   ufw deny-by-default, SSH keys only,
+           non-root containers + memory limits
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+      </div>
+      <div>
+        <div class="proj-meta"><span class="file">~/projects/homelab/</span><span class="cap t-teal">ongoing</span></div>
+        <h3>linus, my home server</h3>
+        <p>An old HP desktop I brought back to life with Ubuntu Server. It backs up our photos, streams music, blocks ads for the whole house and shows live stats, all in Docker and reachable only through a private VPN.</p>
+        <ul class="tags">
+          <li class="cap t-teal">Ubuntu Server</li><li class="cap t-blue">Docker</li><li class="cap t-lav">Immich</li><li class="cap t-pink">Pi-hole</li><li class="cap t-yel">Tailscale</li><li class="cap t-teal">ufw</li>
+        </ul>
+        <div class="proj-links">
+          <a class="btn btn-yel" href="/homelab/">See how it all connects <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+      </div>
+    </article>
 
-portfolio-site/     <span class="dim">this page</span>
-  Static site on GitHub, deployed by Cloudflare to venkateshprabu.me.</p>
+    <article class="proj reveal" style="--r:.7deg">
+      <span class="tape pink" aria-hidden="true"></span>
+      <div class="player" aria-hidden="true">
+        <div class="art"><svg viewBox="0 0 100 100"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#7a5aa6"/></linearGradient></defs><rect width="100" height="100" fill="url(#sky)"/><circle cx="68" cy="34" r="14" fill="#fff4d6"/><path d="M0 72 C 20 60, 38 66, 54 70 S 86 62, 100 66 V100 H0z" fill="#3b2f63"/><path d="M0 84 C 24 76, 50 86, 100 78 V100 H0z" fill="#23204a"/><rect x="18" y="58" width="12" height="16" fill="#23204a"/><rect x="21" y="62" width="6" height="5" fill="#ffd27a"/></svg></div>
+        <div>
+          <div class="now">now playing</div>
+          <div class="title">linus radio</div>
+          <div class="artist">Open Lo-Fi Collection</div>
+          <div class="bar"><span></span></div>
+          <div class="times"><span>1:04</span><span>2:31</span></div>
+          <div class="ctrl"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></div>
+        </div>
+      </div>
+      <div class="proj-meta"><span class="file">~/projects/music-streaming/</span><span class="cap t-pink">live demo</span></div>
+      <h3>Lo-fi music server</h3>
+      <p>A Spotify-style music server built on Navidrome and shared publicly through Tailscale Funnel. The demo library holds 214 licence-free tracks, so anyone can press play.</p>
+      <ul class="tags">
+        <li class="cap t-pink">Navidrome</li><li class="cap t-blue">Docker</li><li class="cap t-yel">Tailscale Funnel</li><li class="cap t-teal">Creative Commons</li>
+      </ul>
+      <div class="proj-links">
+        <a class="btn btn-teal" href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">Open the demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <a class="btn" href="/music/">Read more</a>
+      </div>
+    </article>
+
+    <article class="proj reveal" style="--r:-.8deg">
+      <span class="tape lav" aria-hidden="true"></span>
+      <div class="browser" aria-hidden="true">
+        <div class="url"><i></i><i></i><i></i><span>venkateshprabu.me</span></div>
+        <div class="screen"><span class="d">visitor@venkateshprabu:~$</span> whoami
+Venkatesh Prabu
+<span class="d">visitor@venkateshprabu:~$</span> ls projects/
+music-streaming/  homelab/
+<span class="d">visitor@venkateshprabu:~$</span> <span class="cursor"></span><span class="v1">v1 was all terminal :)</span></div>
+      </div>
+      <div class="proj-meta"><span class="file">~/projects/portfolio-site/</span><span class="cap t-blue">you're here</span></div>
+      <h3>This website</h3>
+      <p>Hand-written HTML and CSS, no framework. It lives on GitHub and Cloudflare deploys every push to venkateshprabu.me. Version 1 was a pure black terminal; this one keeps the terminal and adds some paper.</p>
+      <ul class="tags">
+        <li class="cap t-yel">HTML</li><li class="cap t-pink">CSS</li><li class="cap t-lav">GitHub</li><li class="cap t-teal">Cloudflare</li>
+      </ul>
+      <div class="proj-links">
+        <a class="btn btn-lav" href="https://github.com/venkateshprabu08" target="_blank" rel="noopener">My GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      </div>
+    </article>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ cat projects/homelab/README</div>
-<section class="box">
-  <h2>homelab</h2>
-  <p class="out">host       "linus", an old HP desktop running Ubuntu Server 24.04
-cpu        Intel Pentium J3710, 4 cores
-disk       1 TB, health checked weekly (SMART self-tests)
-services   Immich        photo and video backup from phones
-           Navidrome     music streaming (private + public demo)
-           Pi-hole       network-wide ad blocking
-           Homepage      dashboard with live CPU, memory, disk stats
-           Portainer     start and stop containers
-access     Tailscale private VPN; nothing opened on the router
-security   ufw firewall (deny by default), SSH keys only,
-           containers run as non-root with memory limits
-diagram    <a href="/homelab/">how it all connects &gt;</a></p>
+<!-- ============ skills ============ -->
+<section class="wrap section" id="skills">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Skills</h2>
+    <p class="sec-sub">What I use to build and run my homelab, plus what I'm picking up next.</p>
+  </div>
+  <div class="skills-sheet reveal">
+    <span class="tape lav" aria-hidden="true"></span>
+    <div class="skill-row"><h3>Linux</h3><ul><li class="cap t-teal">Ubuntu Server</li><li class="cap t-teal">systemd</li><li class="cap t-teal">bash</li><li class="cap t-teal">users &amp; permissions</li></ul></div>
+    <div class="skill-row"><h3>Containers</h3><ul><li class="cap t-lav">Docker</li><li class="cap t-lav">Docker Compose</li><li class="cap t-lav">resource limits</li></ul></div>
+    <div class="skill-row"><h3>Network</h3><ul><li class="cap t-blue">DNS</li><li class="cap t-blue">VPN (Tailscale / WireGuard)</li><li class="cap t-blue">firewalls</li><li class="cap t-blue">HTTPS</li></ul></div>
+    <div class="skill-row"><h3>Web</h3><ul><li class="cap t-yel">HTML</li><li class="cap t-yel">CSS</li><li class="cap t-yel">Git</li><li class="cap t-yel">GitHub</li><li class="cap t-yel">Cloudflare</li></ul></div>
+    <div class="skill-row"><h3>AI</h3><ul><li class="cap t-pink">AI development (internship)</li><li class="cap t-pink">Python <span class="dim">(learning)</span></li></ul></div>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ cat skills.txt</div>
-<section class="box">
-  <h2>skills</h2>
-  <p class="out">linux      Ubuntu Server, systemd, bash, users and permissions
-containers Docker, Docker Compose, resource limits
-network    DNS, VPN (Tailscale / WireGuard), firewalls, HTTPS
-web        HTML, CSS, Git, GitHub, Cloudflare
-ai         AI development (internship), Python <span class="dim">(learning)</span></p>
+<!-- ============ about ============ -->
+<section class="wrap section" id="about">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">About me</h2>
+    <p class="sec-sub">How I work, what I do off the clock, and what's next on my list.</p>
+  </div>
+
+  <div class="notes">
+    <div class="note t-yel reveal" style="--r:-2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-zap"/></svg>spark</h3>
+      <p>A sudden spark of interest starts most of my projects.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:1.5deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-search"/></svg>curious</h3>
+      <p>I keep digging until I understand how it really works.</p>
+    </div>
+    <div class="note t-lav reveal" style="--r:-1deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-wrench"/></svg>hands-on</h3>
+      <p>I learn by building, breaking and fixing things myself.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">Off the clock <small>~/hobbies/</small></h3>
+  <div class="desk">
+    <div class="item t-blue reveal" style="--r:-2deg">
+      <div class="pic"><svg class="big" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></div>
+      <div class="fname"><span>reading.txt</span></div>
+      <p>Books, plus a lot of Linux docs and man pages.</p>
+    </div>
+    <div class="item t-pink reveal" style="--r:1.5deg">
+      <div class="pic"><svg class="big" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-headphones"/></svg></div>
+      <div class="fname"><span>lofi.mp3</span></div>
+      <p>Lo-fi beats and white noise while I work. <a href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">Listen on my demo server ↗</a></p>
+    </div>
+    <div class="item t-teal reveal" style="--r:-1deg">
+      <div class="pic"><svg class="big" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-server"/></svg></div>
+      <div class="fname"><span>homelab.sh</span></div>
+      <p>Yes, tinkering with linus counts as a hobby too.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">Next up <small>roadmap.md</small></h3>
+  <div class="road">
+    <div class="notebook reveal">
+      <span class="tape teal" aria-hidden="true"></span>
+      <ul class="todo">
+        <li><svg class="box" aria-hidden="true"><use href="#i-box-half"/></svg><div><b>Linux administration <span class="cap t-teal">in progress</span></b><span class="what">Go deeper: systemd, networking, security.</span></div></li>
+        <li><svg class="box" aria-hidden="true"><use href="#i-box-empty"/></svg><div><b>Python for AI <span class="cap t-yel">planned</span></b><span class="what">Build on what I use in my internship.</span></div></li>
+        <li><svg class="box" aria-hidden="true"><use href="#i-box-empty"/></svg><div><b>Finance certification <span class="cap t-yel">planned</span></b><span class="what">Learn the finance side alongside tech.</span></div></li>
+        <li><svg class="box" aria-hidden="true"><use href="#i-box-empty"/></svg><div><b>Own music app <span class="cap t-yel">planned</span></b><span class="what">A custom web player on top of my music server.</span></div></li>
+      </ul>
+    </div>
+
+    <aside class="now-card reveal" aria-label="Right now">
+      <span class="tape" aria-hidden="true"></span>
+      <h3>Right now</h3>
+      <div id="sys-clock" class="clock-widget" aria-label="Clocks for India and New York">
+        <div class="clock-row">
+          <span class="clock-label">IST</span>
+          <div id="clock-ist" class="led-display" aria-label="IST time"></div>
+          <span class="clock-utc">(UTC+05:30)</span>
+        </div>
+        <div class="clock-row">
+          <span class="clock-label">NYC</span>
+          <div id="clock-nyc" class="led-display" aria-label="New York time"></div>
+          <span class="clock-utc" id="nyc-offset">(UTC-05:00)</span>
+        </div>
+      </div>
+      <ul class="now-list">
+        <li><b>interning</b><span>AI Developer @ Infologia</span></li>
+        <li><b>learning</b><span>Linux admin, Python for AI</span></li>
+        <li><b>listening</b><span>lo-fi + white noise</span></li>
+        <li><b>tinkering</b><span>linus, as always</span></li>
+      </ul>
+    </aside>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ ls ~/hobbies/</div>
-<section class="box">
-  <h2>hobbies</h2>
-  <p class="out">reading/           books, plus a lot of Linux docs and man pages
-lofi-music/        lo-fi beats and white noise while I work
-  &gt; <a href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">listen on my lo-fi demo server</a>
-homelab/           yes, tinkering with linus counts as a hobby too</p>
+<!-- ============ contact ============ -->
+<section class="wrap section" id="contact">
+  <div class="contact reveal">
+    <span class="tape l" aria-hidden="true"></span>
+    <span class="tape r pink" aria-hidden="true"></span>
+    <svg class="doodle a" viewBox="0 0 100 70" aria-hidden="true"><path d="M4 30 L94 4 L60 64 L46 40 Z M46 40 L94 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M4 66 C 20 50, 30 64, 40 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/></svg>
+    <svg class="doodle b" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 C32 22 38 28 56 30 C38 32 32 38 30 56 C28 38 22 32 4 30 C22 28 28 22 30 4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+    <h2>Let's <mark class="hl">chat!</mark></h2>
+    <p>Want to talk homelabs, Linux, AI or a project idea? Drop me a message, I'm always happy to connect.</p>
+    <div class="contact-btns">
+      <a class="btn btn-ink" href="https://www.linkedin.com/in/venkateshprabu08" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="btn btn-yel" href="mailto:venkatesh08private@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+      <a class="btn btn-teal" href="https://github.com/venkateshprabu08" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ cat roadmap.md</div>
-<section class="box">
-  <h2>roadmap</h2>
-  <p class="out">[~] Linux administration   go deeper: systemd, networking, security
-[ ] Python for AI          build on what I use in my internship
-[ ] Finance certification  learn the finance side alongside tech
-[ ] Own music app          custom web player on top of my music server
-<span class="dim">[x] done   [~] in progress   [ ] planned</span></p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ contact</div>
-<section class="box">
-  <h2>contact</h2>
-  <p class="out">github     <a href="https://github.com/venkateshprabu08" target="_blank" rel="noopener">github.com/venkateshprabu08</a>
-linkedin   <a href="https://www.linkedin.com/in/venkateshprabu08" target="_blank" rel="noopener">linkedin.com/in/venkateshprabu08</a>
-email      <a href="mailto:venkatesh08private@gmail.com">venkatesh08private@gmail.com</a></p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ <span class="cursor" aria-hidden="true"></span></div>
 </main>
 
-<div id="sys-clock" class="clock-widget" aria-label="System Clocks">
-  <div class="clock-row">
-    <span class="clock-label">IST</span>
-    <div id="clock-ist" class="led-display" aria-label="IST Time"></div>
-    <span class="dim clock-utc">(UTC+05:30)</span>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span class="prompt"><b>visitor@venkateshprabu</b>:~$ <span class="cursor" aria-hidden="true"></span></span>
+    <span>© 2026 Venkatesh Prabu · hand-made, hosted on Cloudflare</span>
   </div>
-  <div class="clock-row">
-    <span class="clock-label">NYC</span>
-    <div id="clock-nyc" class="led-display" aria-label="NYC Time"></div>
-    <span class="dim clock-utc" id="nyc-offset">(UTC-05:00)</span>
-  </div>
-</div>
-
-<script>
-  function renderLedCells(containerId, timeStr) {
-    const container = document.getElementById(containerId);
-    container.innerHTML = timeStr.split('').map(char => {
-      if (char === ':') {
-        return `<span class="led-colon">:</span>`;
-      }
-      return `<span class="led-cell"><span class="led-ghost" aria-hidden="true">8</span><span class="led-val">${char}</span></span>`;
-    }).join('');
-  }
-
-  function updateClocks() {
-    const now = new Date();
-
-    // Format IST (Asia/Kolkata - fixed UTC+05:30)
-    const istTime = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).format(now);
-
-    // Format New York (America/New_York - auto-adjusts EST/EDT)
-    const nycParts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'America/New_York',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      timeZoneName: 'shortOffset',
-      hour12: false
-    }).formatToParts(now);
-
-    const nycTime = nycParts
-      .filter(p => ['hour', 'minute', 'second', 'literal'].includes(p.type) && p.value !== ' ')
-      .map(p => p.value)
-      .join('');
-
-    // Convert "GMT-5" or "GMT-4" to "(UTC-05:00)" or "(UTC-04:00)"
-    const rawOffset = nycParts.find(p => p.type === 'timeZoneName')?.value || 'GMT-5';
-    const match = rawOffset.match(/GMT([+-])(\d+)/);
-    const formattedNycOffset = match
-      ? `(UTC${match[1]}${match[2].padStart(2, '0')}:00)`
-      : '(UTC-05:00)';
-
-    renderLedCells('clock-ist', istTime);
-    renderLedCells('clock-nyc', nycTime);
-    document.getElementById('nyc-offset').textContent = formattedNycOffset;
-  }
-
-  updateClocks();
-  setInterval(updateClocks, 1000);
-</script>
+</footer>
 </body>
 </html>

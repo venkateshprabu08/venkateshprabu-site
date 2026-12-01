@@ -5,160 +5,292 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Music streaming · Venkatesh Prabu</title>
   <meta name="description" content="Self-hosted music streaming with Navidrome on a Linux home server, with a public demo.">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:title" content="Music streaming · Venkatesh Prabu">
+  <meta property="og:description" content="My own Spotify-style music server on a Linux home server, with a public demo of 214 licence-free tracks.">
+  <meta property="og:url" content="https://venkateshprabu.me/music/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/music/music.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/home.js" defer></script>
 </head>
 <body>
-<pre class="tux" aria-label="Tux, the Linux penguin">    .--.
-   |o_o |
-   |:_/ |
-  //   \ \
- (|     | )
-/'\_   _/`\
-\___)=(___/</pre>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ubuntu" viewBox="0 0 24 24"><path fill="currentColor" d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol>
+<symbol id="i-docker" viewBox="0 0 24 24"><path fill="currentColor" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol>
+<symbol id="i-immich" viewBox="0 0 24 24"><path fill="currentColor" d="M11.9863.2695c-2.409 0-5.207 1.091-5.207 3.8946v.1523c1.3428.597 2.9347 1.6629 4.4121 2.9707 1.5713 1.3912 2.8374 2.8821 3.6524 4.2871 1.3997-2.5034 2.3358-5.4784 2.3476-7.373V4.164c0-2.8035-2.796-3.8946-5.205-3.8946m7.5117 4.4903c-.3778-.0081-.7747.0502-1.1914.1855-.0366.0118-.086.0278-.1445.0469-.1525 1.4611-.6756 3.304-1.4629 5.1133-.8373 1.9243-1.8627 3.5898-2.9472 4.7988 2.8132.558 5.9307.5273 7.7363-.0469.0126-.004.0246-.0065.0351-.0097 2.6665-.8666 2.84-3.8636 2.0957-6.1543-.6279-1.9332-2.081-3.89-4.121-3.9336m-14.996.039C2.4618 4.8424 1.0088 6.7973.3809 8.7305c-.7442 2.291-.5708 5.288 2.0957 6.1543l.1445.0468c.982-1.0926 2.4873-2.2761 4.1875-3.2773 1.8088-1.0646 3.619-1.808 5.207-2.1484-1.9483-2.1049-4.4884-3.9132-6.287-4.5098l-.0352-.0117c-.4167-.1354-.8136-.1936-1.1914-.1856m4.6718 6.7578c-2.6038 1.2025-5.1088 3.0598-6.2324 4.586l-.0215.0293c-1.6478 2.2683-.0272 4.7953 1.9219 6.211 1.9487 1.4159 4.8518 2.1765 6.5-.0919.0228-.0309.0536-.071.0898-.121-.7356-1.2717-1.396-3.0718-1.8222-4.9981-.4534-2.0492-.6023-4-.4356-5.6153m1.0723 3.338c.3387 2.8478 1.3315 5.8037 2.4355 7.3437l.0215.0293c1.6478 2.2683 4.551 1.5078 6.5.0918 1.9487-1.416 3.5697-3.943 1.9219-6.211-.0228-.0309-.0517-.073-.0879-.123-1.4367.3066-3.3522.3794-5.3164.1894-2.089-.2017-3.9895-.6623-5.4746-1.3203"/></symbol>
+<symbol id="i-pihole" viewBox="0 0 24 24"><path fill="currentColor" d="M4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968zM4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968z"/></symbol>
+<symbol id="i-tailscale" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-9 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6-6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 24a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm18 .5a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm9-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-3 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 5.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+<symbol id="i-cloudflare" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-portainer" viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0v1.023l-.01-.015-6.106 3.526H3.417v.751h5.359v3.638h1.942V5.284h1.786v10.416c.027 0 .54-.01.751.091V5.285h.531v10.608c.293.147.55.312.751.54V5.286h6.046v-.75h-1.267l-6.061-3.5V0zm0 1.87v2.664H7.889zm.751.031l4.56 2.633h-4.56zM9.142 5.285h1.21v1.686h-1.21zm-4.736 2.73v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm-2.19 2.171v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm2.18 0v1.951h1.942v-1.95zM4.36 12.43a3.73 3.73 0 00-.494 1.851c0 1.227.604 2.308 1.52 2.986.239-.064.477-.1.724-.11.1 0 .165.01.266.019.284-1.191 1.383-1.988 2.665-1.988.724 0 1.438.201 1.924.668.229-.476.302-1.007.302-1.575 0-.65-.165-1.292-.494-1.85zm4.828 3.16c-1.21 0-2.226.844-2.492 1.97a.922.922 0 00-.275-.009 2.559 2.559 0 00-2.564 2.556 2.565 2.565 0 003.096 2.5A2.579 2.579 0 009.233 24c.862 0 1.622-.43 2.09-1.081a2.557 2.557 0 004.186-1.97c0-.567-.193-1.099-.504-1.52a2.557 2.557 0 00-3.866-2.94 2.574 2.574 0 00-1.951-.898z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></symbol>
+<symbol id="i-images" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22H4a2 2 0 0 1-2-2V6" /><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /><circle cx="12" cy="8" r="2" /><rect width="16" height="16" x="6" y="2" rx="2" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-tux" viewBox="0 0 64 74"><ellipse cx="32" cy="44" rx="22" ry="27" fill="#1f1b16"/><ellipse cx="32" cy="50" rx="14" ry="19" fill="#fff"/><ellipse cx="32" cy="22" rx="15" ry="14" fill="#1f1b16"/><ellipse cx="26" cy="20" rx="4.2" ry="5" fill="#fff"/><ellipse cx="38" cy="20" rx="4.2" ry="5" fill="#fff"/><circle cx="27" cy="21" r="2" fill="#1f1b16"/><circle cx="37" cy="21" r="2" fill="#1f1b16"/><path d="M25 28 Q32 24 39 28 Q32 35 25 28z" fill="#f2a516"/><ellipse cx="20" cy="69" rx="10" ry="4.5" fill="#f2a516"/><ellipse cx="44" cy="69" rx="10" ry="4.5" fill="#f2a516"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-box-empty" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C 9 3.6, 17 4.6, 22 4 C 22.6 10, 21.4 16, 22 22 C 15 22.6, 9 21.4, 4 22 C 3.4 16, 4.6 10, 4 5 Z"/></symbol>
+<symbol id="i-box-half" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C 9 3.6, 17 4.6, 22 4 C 22.6 10, 21.4 16, 22 22 C 15 22.6, 9 21.4, 4 22 C 3.4 16, 4.6 10, 4 5 Z"/><path d="M7.5 18.5 18.5 7.5M7.5 13.5l6-6" stroke="#0b5e5a" stroke-width="2.6"/></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+<symbol id="i-folder-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="5" x="14" y="17" rx="1" /><path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /><path d="M20 17v-2a2 2 0 1 0-4 0v2" /></symbol>
+<symbol id="i-router" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="14" rx="2" /><path d="M6.01 18H6" /><path d="M10.01 18H10" /><path d="M15 10v4" /><path d="M17.84 7.17a4 4 0 0 0-5.66 0" /><path d="M20.66 4.34a8 8 0 0 0-11.31 0" /></symbol>
+<symbol id="i-box-check" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 C 9 3.6, 17 4.6, 22 4 C 22.6 10, 21.4 16, 22 22 C 15 22.6, 9 21.4, 4 22 C 3.4 16, 4.6 10, 4 5 Z"/><path d="M7.5 13.5 11.5 17.5 21 6" stroke="#0b5e5a" stroke-width="2.8"/></symbol>
+</svg>
 
-<main>
-<div class="prompt"><b>visitor@venkateshprabu</b>:~$ cd projects/music-streaming && cat README</div>
-<section class="box">
-  <h2>README</h2>
-  <h1 class="out">music-streaming: a self-hosted Spotify-style server</h1>
-  <p class="out">My own music streaming service, running on a small Linux server at home.
-It plays in the browser and in phone and desktop apps like a streaming
-service, but the server, the library and the data are all mine.
+<a class="skip" href="#main">Skip to content</a>
 
-This public demo is a separate copy with its own licence-free library,
-so anyone can try it without touching my private music.
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Venkatesh Prabu, home"><svg viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg><span>venkatesh<span class="dot">.</span>prabu</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/homelab/">Homelab</a>
+      <a href="/#about">About</a>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-&gt; <a href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">open music demo</a>     <a href="/">cd ..</a>
-<span class="dim">  https://linus.tail16ef75.ts.net</span></p>
+<main id="main">
+
+<div class="wrap crumb"><a href="/#projects">← cd ..</a><span>~/projects/music-streaming/</span></div>
+
+<!-- ============ hero ============ -->
+<section class="wrap hero m-hero">
+  <div class="hero-text">
+    <p class="kicker"><span class="cap t-pink">live demo</span><span class="cap t-teal">Navidrome</span><span class="cap t-blue">self-hosted</span></p>
+    <h1>My own <mark class="hl">music streaming</mark> server<span class="sm">a self-hosted, Spotify-style player</span></h1>
+    <p class="lead">My own music streaming service, running on a small Linux server at home. It plays in the browser and in phone and desktop apps like a streaming service, but the server, the library and the data are all mine.</p>
+    <p>This public demo is a separate copy with its own licence-free library, so anyone can try it without touching my private music.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">Open the demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="btn btn-yel" href="#how">How it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    </div>
+  </div>
+
+  <div class="player-card" aria-hidden="true">
+    <span class="tape pink"></span>
+    <div class="player big">
+      <div class="art"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky-big" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#7a5aa6"/></linearGradient></defs><rect width="160" height="100" fill="url(#sky-big)"/><circle cx="112" cy="32" r="14" fill="#fff4d6"/><circle cx="30" cy="18" r="1" fill="#fff"/><circle cx="58" cy="10" r="1" fill="#fff"/><circle cx="142" cy="14" r="1" fill="#fff"/><path d="M0 70 C 30 56, 60 66, 86 68 S 136 58, 160 62 V100 H0z" fill="#3b2f63"/><path d="M0 84 C 40 74, 90 88, 160 76 V100 H0z" fill="#23204a"/><rect x="26" y="54" width="18" height="24" fill="#23204a"/><rect x="31" y="59" width="8" height="7" fill="#ffd27a"/><rect x="50" y="62" width="12" height="16" fill="#23204a"/></svg></div>
+      <div class="now">now playing · linus.tail16ef75.ts.net</div>
+      <div class="title">linus radio</div>
+      <div class="artist">Open Lo-Fi Collection · CC0</div>
+      <div class="bar"><span></span></div>
+      <div class="times"><span>1:04</span><span>2:31</span></div>
+      <div class="ctrl"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></div>
+    </div>
+    <svg class="tux-peek" viewBox="0 0 64 74"><use href="#i-tux"/></svg>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat demo-login.txt</div>
-<section class="box">
-  <h2>demo login</h2>
-  <p class="out">url        https://linus.tail16ef75.ts.net
-username   [demo username]
-password   [demo password]
-<span class="dim"># shared demo account without admin rights: browse, search and play.</span></p>
+<section class="wrap stack reveal" aria-label="Demo library in numbers">
+  <ul class="stats">
+    <li><span class="sticker" style="--r:-4deg"><b>214</b> tracks</span></li>
+    <li><span class="sticker" style="--r:3deg"><b>48</b> artists</span></li>
+    <li><span class="sticker" style="--r:-2deg"><b>15</b> albums</span></li>
+    <li><span class="sticker" style="--r:4deg"><b>~10</b> hours</span></li>
+    <li><span class="sticker" style="--r:-5deg"><b>830</b> MB</span></li>
+  </ul>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat stack.txt</div>
-<section class="box">
-  <h2>stack</h2>
-  <p class="out">server     Navidrome 0.64.2
-           open source, Go, Subsonic-compatible API
-runtime    Docker Compose on Ubuntu Server 24.04 LTS
-hardware   HP desktop, Intel Pentium J3710 (4 cores), 1 TB disk
-access     Tailscale Funnel: public HTTPS without opening router ports
-website    static HTML/CSS on GitHub, served by Cloudflare
-apps       web player, Tempo, Symfonium, Ultrasonic</p>
+<!-- ============ how it works ============ -->
+<section class="wrap section" id="how">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">How it works</h2>
+    <p class="sec-sub">What happens between pressing play and hearing music, and why my home network stays closed.</p>
+  </div>
+  <div class="flow-wrap">
+    <ol class="flow reveal" aria-label="Request path">
+      <li class="node t-blue"><span class="ic"><svg aria-hidden="true"><use href="#i-smartphone"/></svg></span><span><b>Your browser or app</b><small>you press play</small></span></li>
+      <li class="hop"><svg viewBox="0 0 22 46" aria-hidden="true"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>HTTPS request to linus.tail16ef75.ts.net</li>
+      <li class="node t-yel"><span class="ic"><svg aria-hidden="true"><use href="#i-tailscale"/></svg></span><span><b>Tailscale Funnel</b><small>public HTTPS entry point</small></span></li>
+      <li class="hop"><svg viewBox="0 0 22 46" aria-hidden="true"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>encrypted tunnel to my home server</li>
+      <li class="node t-teal"><span class="ic"><svg aria-hidden="true"><use href="#i-server"/></svg></span><span><b>Home server "linus"</b><small>Ubuntu Server 24.04</small></span></li>
+      <li class="hop"><svg viewBox="0 0 22 46" aria-hidden="true"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>only the demo port is shared</li>
+      <li class="node t-pink"><span class="ic"><svg aria-hidden="true"><use href="#i-docker"/></svg></span><span><b>navidrome-demo container</b><small>Docker, non-root</small></span></li>
+      <li class="hop"><svg viewBox="0 0 22 46" aria-hidden="true"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>reads files, never writes</li>
+      <li class="node t-lav"><span class="ic"><svg aria-hidden="true"><use href="#i-folder-lock"/></svg></span><span><b>/srv/demo-music</b><small>mounted read-only</small></span></li>
+    </ol>
+    <div class="side-notes">
+      <div class="note t-yel reveal" style="--r:-1.5deg"><span class="pin" aria-hidden="true"></span>
+        <h3><svg aria-hidden="true"><use href="#i-router"/></svg>no open ports</h3>
+        <p>No port forwarding on the router. The server makes the outgoing connection, so it is not directly reachable from the internet.</p>
+      </div>
+      <div class="note t-teal reveal" style="--r:1.2deg"><span class="pin" aria-hidden="true"></span>
+        <h3><svg aria-hidden="true"><use href="#i-shield-check"/></svg>security</h3>
+        <ul>
+          <li>The demo is separate from my private library, which is not public.</li>
+          <li>Only the demo is exposed; every other service stays on the private VPN.</li>
+          <li>Non-root container, read-only music and a memory cap.</li>
+          <li>Firewall denies incoming traffic by default; SSH by key only.</li>
+          <li>Only licence-free music, so the demo can be shared openly.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat how-it-works.txt</div>
-<section class="box">
-  <h2>how it works</h2>
-  <p class="out">  your browser or app
-         |   HTTPS request to linus.tail16ef75.ts.net
-         v
-  Tailscale Funnel
-         |   encrypted tunnel to my home server
-         v
-  home server "linus"
-         |   only the demo port is shared
-         v
-  navidrome-demo container
-         |   reads files, never writes
-         v
-  /srv/demo-music   (mounted read-only)
+<!-- ============ try it ============ -->
+<section class="wrap section" id="try">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Try it yourself</h2>
+    <p class="sec-sub">Play it in the browser, or point any Subsonic app at it.</p>
+  </div>
+  <div class="try">
+    <div class="try-left reveal">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>visitor@linus: ~/music-streaming</span></div>
+<pre class="term-body"><span class="p">$</span> cat demo-login.txt
+<span class="k">url</span>        https://linus.tail16ef75.ts.net
+<span class="k">username</span>   <span class="y">demo</span>
+<span class="k">password</span>   <span class="y">demo@123</span>
+<span class="d"># a shared demo account without admin rights:
+# browse, search and play.</span>
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+      </div>
+      <a class="btn btn-ink" href="https://linus.tail16ef75.ts.net/" target="_blank" rel="noopener">Open the demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+    </div>
+    <aside class="now-card reveal" aria-label="Use an app">
+      <span class="tape" aria-hidden="true"></span>
+      <h3>Use an app</h3>
+      <ol class="steps">
+        <li>Install a Subsonic app, e.g. <b>Tempo</b> or <b>Ultrasonic</b> (Android).</li>
+        <li>Add a server: <code>https://linus.tail16ef75.ts.net</code>, username <code>demo</code>, password <code>demo@123</code>.</li>
+        <li>Browse the library and press play.</li>
+      </ol>
+    </aside>
+  </div>
 
-<span class="dim"># no port forwarding on the router; the server makes the
-# outgoing connection, so it is not directly reachable.</span></p>
+  <h3 class="sub-h reveal">What it can do <small>features.txt</small></h3>
+  <div class="road">
+    <div class="notebook reveal">
+      <span class="tape lav" aria-hidden="true"></span>
+      <ul class="checks">
+        <li><svg aria-hidden="true"><use href="#i-box-check"/></svg>Stream in the browser, no install needed</li>
+        <li><svg aria-hidden="true"><use href="#i-box-check"/></svg>Browse by album, artist and genre; full-text search</li>
+        <li><svg aria-hidden="true"><use href="#i-box-check"/></svg>Playlists, favourites, ratings and recently played</li>
+        <li><svg aria-hidden="true"><use href="#i-box-check"/></svg>Works with any Subsonic app on Android, iOS and desktop</li>
+        <li><svg aria-hidden="true"><use href="#i-box-check"/></svg>Converts audio on the fly for slower connections</li>
+        <li><svg aria-hidden="true"><use href="#i-box-check"/></svg>Light and dark themes</li>
+      </ul>
+    </div>
+    <aside class="now-card learned reveal" aria-label="What I learned">
+      <span class="tape teal" aria-hidden="true"></span>
+      <h3>What I learned</h3>
+      <ul>
+        <li>Running services with Docker Compose and limiting their resources.</li>
+        <li>Sharing a home service publicly without opening router ports.</li>
+        <li>Moving a domain's DNS to Cloudflare and debugging DNS caching.</li>
+        <li>Music licensing: Creative Commons vs public domain (CC0).</li>
+        <li>Cleaning up music metadata so a library groups correctly.</li>
+      </ul>
+    </aside>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat container.txt</div>
-<section class="box">
-  <h2>container</h2>
-  <p class="out">image      navidrome/navidrome:0.64.2 (pinned version)
-user       non-root (uid 1000)
-memory     capped at 512 MB; first to stop if the server runs short
-port       local only (127.0.0.1); public only through Funnel
-music      read-only volume
-sharing    public share links turned off
-scan       new music picked up automatically every night at 04:00
-telemetry  usage reporting turned off
-restart    comes back automatically after a reboot</p>
+<!-- ============ under the hood ============ -->
+<section class="wrap section" id="hood">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Under the hood</h2>
+    <p class="sec-sub">The stack it runs on, and how the container is locked down.</p>
+  </div>
+  <div class="hood">
+    <div class="term reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>vp@linus: ~/music-streaming</span></div>
+<pre class="term-body"><span class="p">$</span> cat stack.txt
+<span class="k">server</span>     Navidrome 0.64.2
+           <span class="d">open source, Go, Subsonic API</span>
+<span class="k">runtime</span>    Docker Compose on
+           Ubuntu Server 24.04 LTS
+<span class="k">hardware</span>   HP desktop, Pentium J3710
+           (4 cores), 1 TB disk
+<span class="k">access</span>     Tailscale Funnel: public HTTPS
+           without opening router ports
+<span class="k">website</span>    static HTML/CSS on GitHub,
+           served by Cloudflare
+<span class="k">apps</span>       web player, Tempo,
+           Symfonium, Ultrasonic</pre>
+    </div>
+    <div class="term reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>vp@linus: ~/music-streaming</span></div>
+<pre class="term-body"><span class="p">$</span> cat container.txt
+<span class="k">image</span>      navidrome/navidrome:0.64.2
+           <span class="d">(pinned version)</span>
+<span class="k">user</span>       non-root (uid 1000)
+<span class="k">memory</span>     capped at 512 MB; first to
+           stop if the server runs short
+<span class="k">port</span>       local only (127.0.0.1);
+           public only through Funnel
+<span class="k">music</span>      read-only volume
+<span class="k">sharing</span>    public share links off
+<span class="k">scan</span>       new music every night, 04:00
+<span class="k">telemetry</span>  usage reporting off
+<span class="k">restart</span>    back automatically after reboot</pre>
+    </div>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ ls -l library/</div>
-<section class="box">
-  <h2>library</h2>
-  <p class="out">Open Lo-Fi Collection    166 tracks   CC0 (public domain)
-Jamendo Picks             35 tracks   Creative Commons
-13 Jamendo albums         13 tracks   Creative Commons
-<span class="dim">total: 214 tracks · 48 artists · 15 albums · about 10 hours · 830 MB</span>
-
-Tracks were tagged with album, artist and title so they group
-properly in the library.</p>
+<!-- ============ library ============ -->
+<section class="wrap section" id="library">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">The library</h2>
+    <p class="sec-sub">Only licence-free music in the public demo.</p>
+  </div>
+  <div class="desk">
+    <div class="item t-teal reveal" style="--r:-2deg">
+      <div class="pic art"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lib-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#7a5aa6"/></linearGradient></defs><rect width="120" height="90" fill="url(#lib-a)"/><circle cx="84" cy="28" r="12" fill="#fff4d6"/><path d="M0 62 C 24 52, 46 58, 66 60 S 104 52, 120 56 V90 H0z" fill="#3b2f63"/><path d="M0 74 C 30 66, 66 78, 120 68 V90 H0z" fill="#23204a"/></svg></div>
+      <div class="fname"><span>Open Lo-Fi Collection/</span></div>
+      <p><span class="count">166 tracks</span><br>CC0, public domain.</p>
+    </div>
+    <div class="item t-pink reveal" style="--r:1.5deg">
+      <div class="pic art"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#f5c4cf"/><circle cx="60" cy="45" r="34" fill="#1f1b16"/><circle cx="60" cy="45" r="27" fill="none" stroke="#3a342c" stroke-width="1"/><circle cx="60" cy="45" r="21" fill="none" stroke="#3a342c" stroke-width="1"/><circle cx="60" cy="45" r="11" fill="#8a2f48"/><circle cx="60" cy="45" r="2" fill="#f5c4cf"/></svg></div>
+      <div class="fname"><span>Jamendo Picks/</span></div>
+      <p><span class="count">35 tracks</span><br>Creative Commons.</p>
+    </div>
+    <div class="item t-lav reveal" style="--r:-1deg">
+      <div class="pic art"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#dccbea"/><rect x="18" y="14" width="26" height="26" fill="#5a3570"/><rect x="47" y="14" width="26" height="26" fill="#f6dc4f"/><rect x="76" y="14" width="26" height="26" fill="#0b5e5a"/><rect x="18" y="43" width="26" height="26" fill="#a8e0d7"/><rect x="47" y="43" width="26" height="26" fill="#22418d"/><rect x="76" y="43" width="26" height="26" fill="#f5c4cf"/></svg></div>
+      <div class="fname"><span>13 Jamendo albums/</span></div>
+      <p><span class="count">13 tracks</span><br>Creative Commons.</p>
+    </div>
+  </div>
+  <p class="lib-note reveal">Tracks were tagged with album, artist and title so they group properly in the library.</p>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat features.txt</div>
-<section class="box">
-  <h2>features</h2>
-  <p class="out">- stream in the browser, no install needed
-- browse by album, artist and genre; full-text search
-- playlists, favourites, ratings and recently played
-- works with any Subsonic app on Android, iOS and desktop
-- converts audio on the fly for slower connections
-- light and dark themes</p>
+<!-- ============ credits ============ -->
+<section class="wrap section" id="credits">
+  <div class="credits reveal">
+    <span class="tape" aria-hidden="true"></span>
+    <h2 class="hand-h" style="font-size:44px;margin-bottom:14px">Credits</h2>
+    <ul>
+      <li><span>Open Lo-Fi by btahir, CC0 1.0</span><a href="https://github.com/btahir/open-lofi" target="_blank" rel="noopener">github.com/btahir/open-lofi</a></li>
+      <li><span>Jamendo tracks, each under its own Creative Commons licence</span><a href="https://www.jamendo.com" target="_blank" rel="noopener">jamendo.com</a></li>
+      <li><span>Navidrome</span><a href="https://www.navidrome.org" target="_blank" rel="noopener">navidrome.org</a></li>
+    </ul>
+    <p class="sec-sub" style="margin-top:0">Non-commercial demo. Each track's artist and licence are in its tags.</p>
+    <p class="hand-note">P.S. It runs on one small home server, so it can be slow with many listeners and may be offline during maintenance or power cuts.</p>
+  </div>
 </section>
 
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat use-an-app.txt</div>
-<section class="box">
-  <h2>use an app</h2>
-  <p class="out">1. install a Subsonic app, e.g. Tempo or Ultrasonic (Android)
-2. add a server:
-     server     https://linus.tail16ef75.ts.net
-     username   [demo username]
-     password   [demo password]
-3. browse the library and press play</p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat security.txt</div>
-<section class="box">
-  <h2>security</h2>
-  <p class="out">- the demo is separate from my private library, which is not public
-- only the demo is exposed; every other service stays on the private VPN
-- the container runs as non-root, with read-only music and a memory cap
-- server firewall denies incoming traffic by default; SSH by key only
-- only licence-free music, so the demo can be shared openly</p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat learned.txt</div>
-<section class="box">
-  <h2>what I learned</h2>
-  <p class="out">- running services with Docker Compose and limiting their resources
-- sharing a home service publicly without opening router ports
-- moving a domain's DNS to Cloudflare and debugging DNS caching
-- music licensing: Creative Commons vs public domain (CC0)
-- cleaning up music metadata so a library groups correctly</p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat CREDITS</div>
-<section class="box">
-  <h2>credits</h2>
-  <p class="out">Open Lo-Fi by btahir, CC0 1.0 · <a href="https://github.com/btahir/open-lofi" target="_blank" rel="noopener">github.com/btahir/open-lofi</a>
-Jamendo tracks, each under its own Creative Commons licence · <a href="https://www.jamendo.com" target="_blank" rel="noopener">jamendo.com</a>
-Navidrome · <a href="https://www.navidrome.org" target="_blank" rel="noopener">navidrome.org</a>
-<span class="dim">Non-commercial demo. Each track's artist and licence are in its tags.</span></p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ cat NOTE</div>
-<section class="box">
-  <h2>note</h2>
-  <p class="out">It runs on one small home server, so it can be slow with many listeners
-and may be offline during maintenance or power cuts.</p>
-</section>
-
-<div class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ <span class="cursor" aria-hidden="true"></span></div>
 </main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span class="prompt"><b>visitor@venkateshprabu</b>:~/music-streaming$ <span class="cursor" aria-hidden="true"></span></span>
+    <span><a href="/">cd ~</a> · © 2026 Venkatesh Prabu</span>
+  </div>
+</footer>
 </body>
 </html>
