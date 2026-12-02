@@ -3,165 +3,237 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Homelab Architecture · Venkatesh Prabu</title>
-  <meta name="description" content="How my self-hosted home server 'linus' is put together: devices, entry points, services and storage.">
+  <title>Homelab · Venkatesh Prabu</title>
+  <meta name="description" content="How linus, my Linux home server, is put together: who connects, the services inside, and where the data lives.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:title" content="linus, my home server · Venkatesh Prabu">
+  <meta property="og:description" content="An old HP desktop, rebuilt into my own private cloud: photos, music, ad blocking and live stats, reachable only over a private VPN.">
+  <meta property="og:url" content="https://venkateshprabu.me/homelab/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/homelab/homelab.css">
-  <script src="/homelab/homelab.js" defer></script>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/home.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <!-- Icons: Simple Icons (CC0) and Lucide (ISC licence) -->
-<symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
-<symbol id="i-cloudflare" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></symbol>
+<symbol id="i-tux" viewBox="0 0 64 74"><ellipse cx="32" cy="44" rx="22" ry="27" fill="#1f1b16"/><ellipse cx="32" cy="50" rx="14" ry="19" fill="#fff"/><ellipse cx="32" cy="22" rx="15" ry="14" fill="#1f1b16"/><ellipse cx="26" cy="20" rx="4.2" ry="5" fill="#fff"/><ellipse cx="38" cy="20" rx="4.2" ry="5" fill="#fff"/><circle cx="27" cy="21" r="2" fill="#1f1b16"/><circle cx="37" cy="21" r="2" fill="#1f1b16"/><path d="M25 28 Q32 24 39 28 Q32 35 25 28z" fill="#f2a516"/><ellipse cx="20" cy="69" rx="10" ry="4.5" fill="#f2a516"/><ellipse cx="44" cy="69" rx="10" ry="4.5" fill="#f2a516"/></symbol>
+<symbol id="i-ubuntu" viewBox="0 0 24 24"><path fill="currentColor" d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol>
 <symbol id="i-docker" viewBox="0 0 24 24"><path fill="currentColor" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol>
-<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
 <symbol id="i-immich" viewBox="0 0 24 24"><path fill="currentColor" d="M11.9863.2695c-2.409 0-5.207 1.091-5.207 3.8946v.1523c1.3428.597 2.9347 1.6629 4.4121 2.9707 1.5713 1.3912 2.8374 2.8821 3.6524 4.2871 1.3997-2.5034 2.3358-5.4784 2.3476-7.373V4.164c0-2.8035-2.796-3.8946-5.205-3.8946m7.5117 4.4903c-.3778-.0081-.7747.0502-1.1914.1855-.0366.0118-.086.0278-.1445.0469-.1525 1.4611-.6756 3.304-1.4629 5.1133-.8373 1.9243-1.8627 3.5898-2.9472 4.7988 2.8132.558 5.9307.5273 7.7363-.0469.0126-.004.0246-.0065.0351-.0097 2.6665-.8666 2.84-3.8636 2.0957-6.1543-.6279-1.9332-2.081-3.89-4.121-3.9336m-14.996.039C2.4618 4.8424 1.0088 6.7973.3809 8.7305c-.7442 2.291-.5708 5.288 2.0957 6.1543l.1445.0468c.982-1.0926 2.4873-2.2761 4.1875-3.2773 1.8088-1.0646 3.619-1.808 5.207-2.1484-1.9483-2.1049-4.4884-3.9132-6.287-4.5098l-.0352-.0117c-.4167-.1354-.8136-.1936-1.1914-.1856m4.6718 6.7578c-2.6038 1.2025-5.1088 3.0598-6.2324 4.586l-.0215.0293c-1.6478 2.2683-.0272 4.7953 1.9219 6.211 1.9487 1.4159 4.8518 2.1765 6.5-.0919.0228-.0309.0536-.071.0898-.121-.7356-1.2717-1.396-3.0718-1.8222-4.9981-.4534-2.0492-.6023-4-.4356-5.6153m1.0723 3.338c.3387 2.8478 1.3315 5.8037 2.4355 7.3437l.0215.0293c1.6478 2.2683 4.551 1.5078 6.5.0918 1.9487-1.416 3.5697-3.943 1.9219-6.211-.0228-.0309-.0517-.073-.0879-.123-1.4367.3066-3.3522.3794-5.3164.1894-2.089-.2017-3.9895-.6623-5.4746-1.3203"/></symbol>
 <symbol id="i-pihole" viewBox="0 0 24 24"><path fill="currentColor" d="M4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968zM4.344 0c.238 4.792 3.256 7.056 6.252 7.376.165-1.692-4.319-5.6-4.319-5.6-.008-.011.009-.025.019-.014 0 0 4.648 4.01 5.423 5.645 2.762-.15 5.196-1.947 5-4.912 0 0-4.12-.613-5 4.618C11.48 2.753 8.993 0 4.344 0zM12 7.682v.002a3.68 3.68 0 0 0-2.591 1.077L4.94 13.227a3.683 3.683 0 0 0-.86 1.356 3.31 3.31 0 0 0-.237 1.255A3.681 3.681 0 0 0 4.92 18.45l4.464 4.466a3.69 3.69 0 0 0 2.251 1.06l.002.001c.093.01.187.015.28.017l-.1-.008c.06.003.117.009.177.009l-.077-.001L12 24l-.004-.005a3.68 3.68 0 0 0 2.61-1.077l4.469-4.465a3.683 3.683 0 0 0 1.006-1.888l.012-.063a3.682 3.682 0 0 0 .057-.541l.003-.061c0-.017.003-.05.004-.06h-.002a3.683 3.683 0 0 0-1.077-2.607l-4.466-4.468a3.694 3.694 0 0 0-1.564-.927l-.07-.02a3.43 3.43 0 0 0-.946-.133L12 7.682zm3.165 3.357c.023 1.748-1.33 3.078-1.33 4.806.164 2.227 1.733 3.207 3.266 3.146-.035.003-.068.007-.104.009-1.847.135-3.209-1.326-5.002-1.326-2.23.164-3.21 1.736-3.147 3.27l-.008-.104c-.133-1.847 1.328-3.21 1.328-5.002-.173-2.32-1.867-3.284-3.46-3.132.1-.011.203-.021.31-.027 1.847-.133 3.209 1.328 5.002 1.328 2.082-.155 3.074-1.536 3.145-2.968z"/></symbol>
-<symbol id="i-portainer" viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0v1.023l-.01-.015-6.106 3.526H3.417v.751h5.359v3.638h1.942V5.284h1.786v10.416c.027 0 .54-.01.751.091V5.285h.531v10.608c.293.147.55.312.751.54V5.286h6.046v-.75h-1.267l-6.061-3.5V0zm0 1.87v2.664H7.889zm.751.031l4.56 2.633h-4.56zM9.142 5.285h1.21v1.686h-1.21zm-4.736 2.73v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm-2.19 2.171v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm2.18 0v1.951h1.942v-1.95zM4.36 12.43a3.73 3.73 0 00-.494 1.851c0 1.227.604 2.308 1.52 2.986.239-.064.477-.1.724-.11.1 0 .165.01.266.019.284-1.191 1.383-1.988 2.665-1.988.724 0 1.438.201 1.924.668.229-.476.302-1.007.302-1.575 0-.65-.165-1.292-.494-1.85zm4.828 3.16c-1.21 0-2.226.844-2.492 1.97a.922.922 0 00-.275-.009 2.559 2.559 0 00-2.564 2.556 2.565 2.565 0 003.096 2.5A2.579 2.579 0 009.233 24c.862 0 1.622-.43 2.09-1.081a2.557 2.557 0 004.186-1.97c0-.567-.193-1.099-.504-1.52a2.557 2.557 0 00-3.866-2.94 2.574 2.574 0 00-1.951-.898z"/></symbol>
 <symbol id="i-tailscale" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-9 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm0-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6-6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 24a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm18 .5a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm9-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-3 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 5.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
-<symbol id="i-ubuntu" viewBox="0 0 24 24"><path fill="currentColor" d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol>
-<symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
-<symbol id="i-app-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></symbol>
-<symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
-<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
-<symbol id="i-folder-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="5" x="14" y="17" rx="1" /><path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /><path d="M20 17v-2a2 2 0 1 0-4 0v2" /></symbol>
-<symbol id="i-folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol>
-<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
-<symbol id="i-hard-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><line x1="6" x2="6.01" y1="16" y2="16" /><line x1="10" x2="10.01" y1="16" y2="16" /></symbol>
-<symbol id="i-images" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22H4a2 2 0 0 1-2-2V6" /><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /><circle cx="12" cy="8" r="2" /><rect width="16" height="16" x="6" y="2" rx="2" /></symbol>
-<symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol>
-<symbol id="i-layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-cloudflare" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></symbol>
+<symbol id="i-portainer" viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0v1.023l-.01-.015-6.106 3.526H3.417v.751h5.359v3.638h1.942V5.284h1.786v10.416c.027 0 .54-.01.751.091V5.285h.531v10.608c.293.147.55.312.751.54V5.286h6.046v-.75h-1.267l-6.061-3.5V0zm0 1.87v2.664H7.889zm.751.031l4.56 2.633h-4.56zM9.142 5.285h1.21v1.686h-1.21zm-4.736 2.73v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm-2.19 2.171v1.951h1.942v-1.95zm2.19 0v1.951h1.941v-1.95zm2.18 0v1.951h1.942v-1.95zM4.36 12.43a3.73 3.73 0 00-.494 1.851c0 1.227.604 2.308 1.52 2.986.239-.064.477-.1.724-.11.1 0 .165.01.266.019.284-1.191 1.383-1.988 2.665-1.988.724 0 1.438.201 1.924.668.229-.476.302-1.007.302-1.575 0-.65-.165-1.292-.494-1.85zm4.828 3.16c-1.21 0-2.226.844-2.492 1.97a.922.922 0 00-.275-.009 2.559 2.559 0 00-2.564 2.556 2.565 2.565 0 003.096 2.5A2.579 2.579 0 009.233 24c.862 0 1.622-.43 2.09-1.081a2.557 2.557 0 004.186-1.97c0-.567-.193-1.099-.504-1.52a2.557 2.557 0 00-3.866-2.94 2.574 2.574 0 00-1.951-.898z"/></symbol>
 <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol>
-<symbol id="i-router" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="14" rx="2" /><path d="M6.01 18H6" /><path d="M10.01 18H10" /><path d="M15 10v4" /><path d="M17.84 7.17a4 4 0 0 0-5.66 0" /><path d="M20.66 4.34a8 8 0 0 0-11.31 0" /></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></symbol>
+<symbol id="i-images" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22H4a2 2 0 0 1-2-2V6" /><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /><circle cx="12" cy="8" r="2" /><rect width="16" height="16" x="6" y="2" rx="2" /></symbol>
 <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
 <symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
-<symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" x2="20" y1="19" y2="19" /></symbol>
-<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-router" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="14" rx="2" /><path d="M6.01 18H6" /><path d="M10.01 18H10" /><path d="M15 10v4" /><path d="M17.84 7.17a4 4 0 0 0-5.66 0" /><path d="M20.66 4.34a8 8 0 0 0-11.31 0" /></symbol>
+<symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="i-layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+<symbol id="i-folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-hard-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <line x1="6" x2="6.01" y1="16" y2="16" /> <line x1="10" x2="10.01" y1="16" y2="16" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="arrow" viewBox="0 0 22 46"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="wrap">
-  <a class="back" href="/">← venkateshprabu.me</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="head">
-    <div>
-      <h1>linus Homelab Architecture</h1>
-      <p>Self-hosted music, photos and tools on a low-power Ubuntu server. My own devices reach it privately over Tailscale, the public music demo goes out through Tailscale Funnel, and this website is served by Cloudflare.</p>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Venkatesh Prabu, home"><svg viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg><span>venkatesh<span class="dot">.</span>prabu</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/homelab/" aria-current="page">Homelab</a>
+      <a href="/#about">About</a>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap crumb"><a href="/#projects">← cd ..</a><span>~/projects/homelab/</span></div>
+
+<!-- ============ hero ============ -->
+<section class="wrap hero h-hero">
+  <div class="hero-text">
+    <p class="kicker"><span class="cap t-teal">always on</span><span class="cap t-lav">self-hosted</span><span class="cap t-blue">Docker</span></p>
+    <h1>linus, my <mark class="hl">home server</mark><span class="sm">an old HP desktop, rebuilt into my own private cloud</span></h1>
+    <p class="lead">It backs up the photos from our phones, streams my music, blocks ads for every device in the house and shows me live stats. Nothing on my router is open to the internet.</p>
+    <ul class="specs" aria-label="Hardware">
+      <li class="sticker" style="--r:-3deg">Pentium J3710 · 4 cores</li>
+      <li class="sticker" style="--r:2deg">4 GB RAM</li>
+      <li class="sticker" style="--r:-2deg">1 TB HDD</li>
+      <li class="sticker" style="--r:3deg"><svg aria-hidden="true" style="--c:#E95420"><use href="#i-ubuntu"/></svg>Ubuntu Server 24.04</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="#map">See how it connects <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a class="btn btn-yel" href="/homelab/linus-architecture.png" download>Download the poster <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
     </div>
-    <div class="badge">
-      <div><strong>linus</strong><span>Ubuntu 24.04 LTS · home server</span></div>
-      <svg class="tux" viewBox="0 0 200 236" role="img" aria-label="Tux, the Linux penguin">
-        <ellipse cx="100" cy="140" rx="78" ry="88" fill="#1a1a1a"/><ellipse cx="100" cy="62" rx="52" ry="54" fill="#1a1a1a"/>
-        <ellipse cx="100" cy="152" rx="54" ry="72" fill="#f4f4f4"/>
-        <ellipse cx="80" cy="56" rx="15" ry="19" fill="#fff"/><ellipse cx="120" cy="56" rx="15" ry="19" fill="#fff"/>
-        <ellipse cx="83" cy="60" rx="7" ry="9" fill="#111"/><ellipse cx="117" cy="60" rx="7" ry="9" fill="#111"/>
-        <circle cx="85" cy="57" r="2.5" fill="#fff"/><circle cx="119" cy="57" r="2.5" fill="#fff"/>
-        <path d="M72 84 Q100 70 128 84 Q114 106 100 108 Q86 106 72 84 Z" fill="#f5b70f"/>
-        <path d="M76 86 Q100 96 124 86" stroke="#c98a00" stroke-width="3" fill="none"/>
-        <path d="M22 150 Q4 190 30 196 Q44 170 40 140 Z" fill="#1a1a1a"/><path d="M178 150 Q196 190 170 196 Q156 170 160 140 Z" fill="#1a1a1a"/>
-        <path d="M30 214 Q34 196 62 204 Q86 212 80 228 Q58 238 30 230 Q20 224 30 214 Z" fill="#f5b70f"/>
-        <path d="M170 214 Q166 196 138 204 Q114 212 120 228 Q142 238 170 230 Q180 224 170 214 Z" fill="#f5b70f"/>
-      </svg>
-    </div>
-  </header>
-
-  <figure class="diagram" aria-label="Architecture diagram: devices connect through entry points to services on linus, which use storage and external services. The same information is described in text below.">
-    <div class="panel dev"></div><div class="panel net"></div><div class="panel srv"></div><div class="panel dat"></div>
-
-    <!-- Devices -->
-    <div class="colhead first" style="grid-column:1">Devices</div>
-    <div class="node pill f-green" data-id="lan" style="grid-column:1;grid-row:2"><span class="ic"><svg><use href="#i-laptop"/></svg></span><span class="txt"><b>Home LAN device</b><small>Wi-Fi / Ethernet</small></span></div>
-    <div class="node pill f-green" data-id="mac" style="grid-column:1;grid-row:5"><span class="ic"><svg><use href="#i-apple"/></svg></span><span class="txt"><b>MacBook</b><small>Tailscale client</small></span></div>
-    <div class="node pill f-green" data-id="phone" style="grid-column:1;grid-row:6"><span class="ic"><svg><use href="#i-smartphone"/></svg></span><span class="txt"><b>Phone</b><small>Tailscale client</small></span></div>
-    <div class="node pill f-green" data-id="visitor" style="grid-column:1;grid-row:9/11"><span class="ic"><svg><use href="#i-users"/></svg></span><span class="txt"><b>Public visitor</b><small>anyone on the internet</small></span></div>
-
-    <!-- Entry points -->
-    <div class="colhead" style="grid-column:2">Entry points</div>
-    <div class="node f-grey" data-id="router" style="grid-column:2;grid-row:2"><span class="ic"><svg><use href="#i-router"/></svg></span><span class="txt"><b>Home router</b><small>local network</small></span></div>
-    <div class="node f-indigo" data-id="ts" style="grid-column:2;grid-row:5/7"><span class="ic"><svg><use href="#i-tailscale"/></svg></span><span class="txt"><b>Tailscale VPN</b><small>WireGuard mesh + ufw firewall</small></span></div>
-    <div class="node f-indigo" data-id="funnel" style="grid-column:2;grid-row:9"><span class="ic"><svg><use href="#i-tailscale"/></svg></span><span class="txt"><b>Tailscale Funnel</b><small>public HTTPS tunnel</small></span></div>
-    <div class="node f-orange" data-id="cf" style="grid-column:2;grid-row:10"><span class="ic"><svg><use href="#i-cloudflare"/></svg></span><span class="txt"><b>Cloudflare</b><small>DNS + Workers</small></span></div>
-    <div class="node note" style="grid-column:2;grid-row:11/13"><b><svg><use href="#i-clock"/></svg>Background jobs</b><small>systemd timers run these on a schedule, no visitors involved</small></div>
-
-    <!-- linus services -->
-    <div class="colhead" style="grid-column:3/5">linus server <svg role="img" aria-label="Ubuntu"><use href="#i-ubuntu"/></svg></div>
-    <div class="node f-violet" data-id="home" style="grid-column:3;grid-row:2"><span class="ic"><svg><use href="#i-layout-dashboard"/></svg></span><span class="txt"><b>Homepage</b><small>server dashboard</small></span></div>
-    <div class="node f-violet" data-id="glances" style="grid-column:4;grid-row:2"><span class="ic"><svg><use href="#i-activity"/></svg></span><span class="txt"><b>Glances</b><small>live system stats</small></span></div>
-    <div class="node f-pink" data-id="navi" style="grid-column:3;grid-row:3"><span class="ic"><svg><use href="#i-music"/></svg></span><span class="txt"><b>Navidrome</b><small>private music streaming</small></span></div>
-    <div class="node f-indigo" data-id="immich" style="grid-column:3;grid-row:4"><span class="ic"><svg><use href="#i-immich"/></svg></span><span class="txt"><b>Immich</b><small>photo backup from phones</small></span></div>
-    <div class="node f-sky" data-id="port" style="grid-column:3;grid-row:5"><span class="ic"><svg><use href="#i-portainer"/></svg></span><span class="txt"><b>Portainer</b><small>start / stop containers</small></span></div>
-    <div class="node f-sky" data-id="docker" style="grid-column:4;grid-row:5"><span class="ic"><svg><use href="#i-docker"/></svg></span><span class="txt"><b>Docker Engine</b><small>runs the containers</small></span></div>
-    <div class="node f-red" data-id="pihole" style="grid-column:3;grid-row:6"><span class="ic"><svg><use href="#i-pihole"/></svg></span><span class="txt"><b>Pi-hole</b><small>DNS + ad blocking</small></span></div>
-    <div class="node f-amber" data-id="fb" style="grid-column:3;grid-row:7"><span class="ic"><svg><use href="#i-folder-open"/></svg></span><span class="txt"><b>File Browser</b><small>web file manager</small></span></div>
-    <div class="node f-grey" data-id="ssh" style="grid-column:3;grid-row:8"><span class="ic"><svg><use href="#i-terminal"/></svg></span><span class="txt"><b>OpenSSH</b><small>key-only admin login</small></span></div>
-    <div class="node f-sky" data-id="demo" style="grid-column:3;grid-row:9"><span class="ic"><svg><use href="#i-music"/></svg></span><span class="txt"><b>Navidrome demo</b><small>public music demo</small></span></div>
-    <div class="node f-orange" data-id="site" style="grid-column:3;grid-row:10"><span class="ic"><svg><use href="#i-app-window"/></svg></span><span class="txt"><b>Portfolio site</b><small>venkateshprabu.me</small></span></div>
-    <div class="node f-violet" data-id="memlog" style="grid-column:3;grid-row:11"><span class="ic"><svg><use href="#i-gauge"/></svg></span><span class="txt"><b>memlog</b><small>RAM log every 5 min</small></span></div>
-    <div class="node f-teal" data-id="smartd" style="grid-column:3;grid-row:12"><span class="ic"><svg><use href="#i-shield-check"/></svg></span><span class="txt"><b>smartd</b><small>disk health self-tests</small></span></div>
-
-    <!-- Storage & external -->
-    <div class="colhead" style="grid-column:5">Storage &amp; external</div>
-    <div class="node store f-blue" data-id="music" style="grid-column:5;grid-row:3"><span class="ic"><svg><use href="#i-folder-lock"/></svg></span><span class="txt"><b>Music library</b><small>private, mounted read-only</small></span></div>
-    <div class="node store f-blue" data-id="photos" style="grid-column:5;grid-row:4"><span class="ic"><svg><use href="#i-images"/></svg></span><span class="txt"><b>Photo library</b><small>Immich uploads</small></span></div>
-    <div class="node store f-blue" data-id="pg" style="grid-column:5;grid-row:5"><span class="ic"><svg><use href="#i-database"/></svg></span><span class="txt"><b>Postgres</b><small>Immich metadata</small></span></div>
-    <div class="node store dashed f-ext" data-id="dns" style="grid-column:5;grid-row:6"><span class="ic"><svg><use href="#i-globe"/></svg></span><span class="txt"><b>Upstream DNS</b><small>public resolvers</small></span></div>
-    <div class="node store f-blue" data-id="dmusic" style="grid-column:5;grid-row:9"><span class="ic"><svg><use href="#i-music"/></svg></span><span class="txt"><b>Demo library</b><small>214 Creative Commons tracks</small></span></div>
-    <div class="node store dashed f-ext" data-id="gh" style="grid-column:5;grid-row:10"><span class="ic"><svg><use href="#i-github"/></svg></span><span class="txt"><b>GitHub</b><small>site source, auto-deploy</small></span></div>
-    <div class="node store f-blue" data-id="csv" style="grid-column:5;grid-row:11"><span class="ic"><svg><use href="#i-file-text"/></svg></span><span class="txt"><b>Memory log</b><small>usage history (CSV)</small></span></div>
-    <div class="node store f-blue" data-id="disk" style="grid-column:5;grid-row:12"><span class="ic"><svg><use href="#i-hard-drive"/></svg></span><span class="txt"><b>1 TB hard disk</b><small>all data lives here</small></span></div>
-  </figure>
-
-  <div class="legend" aria-label="Colour legend">
-    <span class="f-green"><i></i>Devices</span>
-    <span class="f-indigo"><i></i>Entry / network</span>
-    <span class="f-pink"><i></i>Media</span>
-    <span class="f-sky"><i></i>Management</span>
-    <span class="f-violet"><i></i>Monitoring</span>
-    <span class="f-blue"><i></i>Storage</span>
-    <span class="f-ext"><i style="border-style:dashed"></i>External service</span>
   </div>
 
-  <section class="details" aria-label="How everything connects">
-    <article class="card f-indigo">
-      <h2><svg><use href="#i-lock"/></svg>Private access</h2>
-      <p>My laptop and phone join a private <strong>Tailscale</strong> network (built on WireGuard). Devices find each other through NAT traversal and connect directly, even though my home internet sits behind carrier-grade NAT.</p>
-      <ul><li>No ports are forwarded on the home router.</li><li>Admin tools (Portainer, File Browser, SSH) are only reachable over this private network.</li></ul>
-    </article>
-    <article class="card f-sky">
-      <h2><svg><use href="#i-music"/></svg>Public music demo</h2>
-      <p><strong>Tailscale Funnel</strong> publishes one service to the internet over HTTPS: a separate Navidrome instance with its own licence-free library.</p>
-      <ul><li>The private music library is never exposed.</li><li>The demo library is mounted read-only.</li></ul>
-    </article>
-    <article class="card f-orange">
-      <h2><svg><use href="#i-cloudflare"/></svg>This website</h2>
-      <p>Plain HTML and CSS in a <strong>GitHub</strong> repository. Every push is deployed by <strong>Cloudflare Workers</strong>, and Cloudflare also runs the DNS for venkateshprabu.me. The site doesn't run on the home server at all.</p>
-    </article>
-    <article class="card f-red">
-      <h2><svg><use href="#i-pihole"/></svg>Home network</h2>
-      <p><strong>Pi-hole</strong> answers DNS for the house and blocks ads and trackers before they load, forwarding everything else to public resolvers. The server has a reserved address on the router, so nothing breaks after a reboot.</p>
-    </article>
-    <article class="card f-violet">
-      <h2><svg><use href="#i-docker"/></svg>Containers</h2>
-      <p>Every service runs in <strong>Docker Compose</strong> with a memory limit, so one busy app can't starve the others. <strong>Portainer</strong> starts and stops them; <strong>Homepage</strong> with <strong>Glances</strong> shows live CPU, memory and disk usage.</p>
-    </article>
-    <article class="card f-teal">
-      <h2><svg><use href="#i-shield-check"/></svg>Security &amp; health</h2>
-      <ul>
-        <li><strong>ufw</strong> firewall: deny incoming by default.</li>
-        <li>SSH with keys only; no passwords, no root login.</li>
-        <li><strong>smartd</strong> runs disk self-tests and temperature alerts.</li>
-        <li><strong>memlog</strong> records memory use every 5 minutes.</li>
-      </ul>
-    </article>
-    <article class="card f-blue">
-      <h2><svg><use href="#i-hard-drive"/></svg>Hardware</h2>
-      <p>An old HP desktop: Intel Pentium J3710 (4 cores), about 4 GB RAM and a 1 TB hard disk, running <strong>Ubuntu Server 24.04</strong>. Low power, always on.</p>
-    </article>
-  </section>
+  <a class="poster" href="/homelab/linus-architecture.svg" aria-label="Open the architecture poster as an image">
+    <span class="tape teal" aria-hidden="true"></span>
+    <img src="/homelab/linus-architecture.svg" width="1200" height="1500" alt="Poster version of the architecture map below">
+    <span class="caption">the poster version ↗</span>
+    <svg class="tux-peek" viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg>
+  </a>
+</section>
 
-  <p class="foot">Built and maintained by me as a learning project. Diagram drawn in plain HTML, CSS and SVG.</p>
-</div>
+<!-- ============ the map ============ -->
+<section class="wrap section" id="map">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">How it all connects</h2>
+    <p class="sec-sub">Read it from top to bottom: who connects, what runs on the server, and where everything is saved.</p>
+  </div>
+
+  <p class="layer-label reveal">who connects</p>
+  <div class="who">
+    <article class="who-card t-lav reveal" style="--r:-.8deg">
+      <span class="tape lav" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-laptop"/></svg></span><span><svg aria-hidden="true"><use href="#i-smartphone"/></svg></span></div>
+      <h3>Me, from anywhere</h3>
+      <p>My MacBook and phone join a private Tailscale network, so I reach everything at home or out on mobile data.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-lav"><svg class="icon" aria-hidden="true"><use href="#i-tailscale"/></svg>Tailscale VPN, encrypted</span></div>
+    </article>
+    <article class="who-card t-teal reveal" style="--r:.6deg">
+      <span class="tape teal" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-router"/></svg></span><span><svg aria-hidden="true"><use href="#i-laptop"/></svg></span></div>
+      <h3>Devices at home</h3>
+      <p>Everything on the home Wi‑Fi asks linus for DNS, so Pi‑hole blocks ads for the whole house.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-router"/></svg>home Wi‑Fi</span></div>
+    </article>
+    <article class="who-card t-pink reveal" style="--r:-.5deg">
+      <span class="tape pink" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-users"/></svg></span><span><svg aria-hidden="true"><use href="#i-globe"/></svg></span></div>
+      <h3>Anyone online</h3>
+      <p>Anyone can try the <a href="/music/">music demo</a>. This website is not on linus: it's hosted by Cloudflare.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-pink"><svg class="icon" aria-hidden="true"><use href="#i-tailscale"/></svg>Tailscale Funnel, HTTPS</span></div>
+    </article>
+  </div>
+
+  <!-- the server -->
+  <div class="server reveal" aria-labelledby="srv-h">
+    <div class="srv-head">
+      <svg class="srv-tux" viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg>
+      <div><h3 id="srv-h">linus</h3><p>Docker containers + system services</p></div>
+      <ul class="badges" aria-label="Security">
+        <li class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>SSH keys only</li>
+        <li class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-router"/></svg>0 router ports open</li>
+      </ul>
+    </div>
+
+    <div class="groups">
+      <section class="grp t-pink" aria-label="Media">
+        <h4>media</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-immich"/></svg></span><span><b>Immich</b><small>photo backup from phones</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-music"/></svg></span><span><b>Navidrome</b><small>my private music library</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-headphones"/></svg></span><span><b><a href="/music/">Navidrome demo</a></b><small>public · 214 free tracks</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-folder-open"/></svg></span><span><b>File Browser</b><small>my files in the browser</small></span></li>
+        </ul>
+      </section>
+      <section class="grp t-teal" aria-label="Network">
+        <h4>network</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-pihole"/></svg></span><span><b>Pi-hole</b><small>ad blocking for the house</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-tailscale"/></svg></span><span><b>Tailscale</b><small>private VPN + Funnel</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span><span><b>OpenSSH</b><small>admin login, keys only</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-shield-check"/></svg></span><span><b>ufw firewall</b><small>blocks everything else</small></span></li>
+        </ul>
+      </section>
+      <section class="grp t-blue" aria-label="Manage and monitor">
+        <h4>manage &amp; monitor</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span><span><b>Homepage</b><small>one dashboard for all</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-activity"/></svg></span><span><b>Glances</b><small>live CPU, RAM, disk</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-portainer"/></svg></span><span><b>Portainer</b><small>start / stop containers</small></span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-docker"/></svg></span><span><b>Docker</b><small>runs every app in a box</small></span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="timer">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+      <span class="t-txt"><b>on a timer</b><small>runs by itself, no clicks</small></span>
+      <ul>
+        <li class="cap t-lav"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg>memlog · RAM snapshot every 5 min</li>
+        <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-hard-drive"/></svg>smartd · weekly disk health test</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="down reveal" aria-hidden="true"><svg viewBox="0 0 22 46"><use href="#arrow"/></svg><span>everything is saved on</span></div>
+
+  <div class="disk t-yel reveal">
+    <span class="ic"><svg aria-hidden="true"><use href="#i-hard-drive"/></svg></span>
+    <div><h3>1 TB hard disk</h3><p>WD Blue, health-checked every week</p></div>
+    <ul aria-label="What is stored">
+      <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg>photos</li>
+      <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>music</li>
+      <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>demo music</li>
+      <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>databases</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ why ============ -->
+<section class="wrap section" id="why">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Why it's built this way</h2>
+    <p class="sec-sub">The decisions behind the map, and what each one protects.</p>
+  </div>
+  <div class="notes why">
+    <div class="note t-lav reveal" style="--r:-1.5deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-lock"/></svg>private access</h3>
+      <p>My devices join a private Tailscale network, built on WireGuard. They connect directly even though my home internet sits behind carrier-grade NAT, and admin tools are only reachable this way.</p>
+    </div>
+    <div class="note t-pink reveal" style="--r:1.2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-headphones"/></svg>public demo</h3>
+      <p>Tailscale Funnel shares exactly one thing over HTTPS: a separate music server with its own licence-free library, mounted read-only. My private library is never exposed.</p>
+    </div>
+    <div class="note t-yel reveal" style="--r:-.8deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-cloudflare"/></svg>this website</h3>
+      <p>Plain HTML and CSS on GitHub. Cloudflare deploys every push and runs the DNS, so the site stays up even when linus is down for maintenance.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:1deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-pihole"/></svg>home network</h3>
+      <p>Pi-hole answers DNS for the house and drops ad and tracker lookups before they load. linus has a reserved address on the router, so nothing breaks after a reboot.</p>
+    </div>
+    <div class="note t-blue reveal" style="--r:-1.2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-docker"/></svg>containers</h3>
+      <p>Every app runs in Docker Compose with a memory limit, so one busy app can't starve the others on just 4 GB of RAM. If memory runs out, the least important app stops first.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:.8deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-shield-check"/></svg>security</h3>
+      <p>The firewall denies incoming traffic by default, SSH only accepts keys, root login is off and the public demo runs as a normal user. smartd and memlog warn me before small problems get big.</p>
+    </div>
+  </div>
+  <p class="hand-note end-note reveal">Built and looked after by me, as a way to really learn Linux. This map is plain HTML and CSS.</p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span class="prompt"><b>visitor@venkateshprabu</b>:~/projects/homelab$ <span class="cursor" aria-hidden="true"></span></span>
+    <span><a href="/">cd ~</a> · © 2026 Venkatesh Prabu</span>
+  </div>
+</footer>
 </body>
 </html>
