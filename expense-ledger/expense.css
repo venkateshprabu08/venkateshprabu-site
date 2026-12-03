@@ -1,0 +1,49 @@
+/* /expense-ledger/ page extras, on top of /home.css, /homelab/homelab.css and /photobooth/photobooth.css */
+
+.srv-fb { width: 44px; height: 44px; flex: none; fill: #DD2C00; }
+.pipe .step > svg { margin-top: 4px; }
+
+/* hero: a drawn phone showing the demo's overview */
+.phone-art { position: relative; justify-self: center; margin: 0; display: grid; justify-items: center; gap: 18px; }
+.phone-art .tape { top: -12px; left: 50%; margin-left: -52px; transform: rotate(-4deg); z-index: 2; }
+.phone {
+  position: relative;
+  width: 250px;
+  background: #fbfaf6;
+  border: 9px solid var(--ink);
+  border-radius: 34px;
+  padding: 18px 14px 20px;
+  box-shadow: var(--shadow);
+  transform: rotate(2.5deg);
+  transition: transform .3s;
+  font-family: var(--ui);
+}
+.phone-art:hover .phone { transform: rotate(0deg) translateY(-4px); }
+.ph-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.ph-top span:first-child { font-weight: 700; font-size: 17px; }
+.ph-month { font: 500 11px/1 var(--mono); color: var(--ink-2); }
+.ph-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ph-cards div, .ph-budget { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.ph-cards small, .ph-budget small { display: block; font: 500 10.5px/1.2 var(--mono); color: var(--ink-2); }
+.ph-cards b { font-size: 15px; }
+.ph-cards div:first-child b { color: var(--teal-i); }
+.ph-budget { margin-top: 8px; }
+.ph-budget b { font-size: 18px; }
+.ph-bar { display: block; height: 7px; margin-top: 6px; border-radius: 999px; background: var(--paper); overflow: hidden; }
+.ph-bar i { display: block; width: var(--w); height: 100%; background: var(--yel-i); border-radius: 999px; }
+.ph-h { margin: 12px 0 6px; font: 600 11px/1 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: 1px; }
+.ph-cats { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ph-cats li { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 5px; column-gap: 8px; row-gap: 3px; font-size: 12.5px; }
+.ph-cats i { grid-column: 1 / -1; grid-row: 2; display: block; height: 5px; width: var(--w); border-radius: 999px; background: var(--lav-i); }
+.ph-cats b { font-weight: 600; }
+.ph-bill { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; padding: 7px 9px; border-radius: 10px; background: var(--pink-f); color: var(--pink-i); font-size: 11.5px; font-weight: 600; }
+.ph-bill svg { width: 14px; height: 14px; flex: none; }
+.ph-fab { position: absolute; right: 14px; bottom: -16px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--teal-i); color: #fff; font: 600 26px/1 var(--ui); box-shadow: 3px 3px 0 var(--ink); }
+.phone-art figcaption { font-size: 20px; text-align: center; max-width: 26ch; }
+
+@media (max-width: 640px) {
+  .phone { width: 228px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone { transition: none; }
+}

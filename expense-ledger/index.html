@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Ledger · Venkatesh Prabu</title>
+  <meta name="description" content="How Expense Ledger works: a shared household expense and budget app for Android and the web, offline-first, on Firebase's free tier, with private daily reports and encrypted backups.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:title" content="Expense Ledger, a shared household ledger · Venkatesh Prabu">
+  <meta property="og:description" content="Android + web expense, income and budget tracker for two people. Works offline, syncs safely, costs ₹0. Try the live demo.">
+  <meta property="og:url" content="https://venkateshprabu.me/expense-ledger/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/homelab/homelab.css">
+  <link rel="stylesheet" href="/photobooth/photobooth.css">
+  <link rel="stylesheet" href="/expense-ledger/expense.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/home.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Icons: Simple Icons (CC0) and Lucide (ISC licence) -->
+<symbol id="arrow" viewBox="0 0 22 46"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-android" viewBox="0 0 24 24"><g fill="currentColor"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></g></symbol>
+<symbol id="i-archive-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h2" /> <path d="M20 8v11a2 2 0 0 1-2 2h-2" /> <path d="m9 15 3-3 3 3" /> <path d="M12 12v9" /></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></symbol>
+<symbol id="i-calendar-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" /> <path d="M16 2v4" /> <path d="M8 2v4" /> <path d="M3 10h5" /> <path d="M17.5 17.5 16 16.3V14" /> <circle cx="16" cy="16" r="6" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></symbol>
+<symbol id="i-expo" viewBox="0 0 24 24"><g fill="currentColor"><path d="M0 20.084c.043.53.23 1.063.718 1.778.58.849 1.576 1.315 2.303.567.49-.505 5.794-9.776 8.35-13.29a.761.761 0 011.248 0c2.556 3.514 7.86 12.785 8.35 13.29.727.748 1.723.282 2.303-.567.57-.835.728-1.42.728-2.046 0-.426-8.26-15.798-9.092-17.078-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z"/></g></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol>
+<symbol id="i-firebase" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></g></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="i-googleappsscript" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12.363 2.54a3.136 3.136 0 0 0-.376.022 2.864 2.864 0 0 0-1.589.828c-.562.58-.82 1.115-.773 1.943-.01.264.193 1.023.272 1.274 1.115 3.546 2.09 6.75 3.26 10.279.08.246.168.486.267.72.02.047.035.046.048-.004.077-.297.174-.612.29-.945.894-2.576 1.772-5.14 2.633-7.696a.345.345 0 0 0 .004-.217 163.054 163.054 0 0 0-1.49-4.572 2.603 2.603 0 0 0-.704-.933c-.55-.46-1.166-.694-1.842-.7Zm9.078.117a2.734 2.734 0 0 0-2.878 1.828l-4.576 13.289a2.734 2.734 0 0 0 1.695 3.475l.12.04a2.734 2.734 0 0 0 3.475-1.694L23.85 6.307a2.734 2.734 0 0 0-1.695-3.476c-.233-.1-.506-.124-.716-.174ZM12.375 3.96a1.396 1.396 0 1 1 0 2.791 1.395 1.395 0 0 1 0-2.79zm8.809.07a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zM5.419 7.605a2.853 2.853 0 0 0-.468.052 2.683 2.683 0 0 0-1.337.627 2.62 2.62 0 0 0-.924 1.833 3.808 3.808 0 0 0 0 .648 2.52 2.52 0 0 0 .673 1.52c.221.238.465.454.732.648 3.043 2.21 6.08 4.43 9.108 6.664a.78.78 0 0 0 .158.089c.03-.043.032-.098.007-.167a17.409 17.409 0 0 0-.317-1.066 532.752 532.752 0 0 1-2.02-6.251 41.91 41.91 0 0 0-.497-1.477c-.967-.849-2.078-1.6-3.023-2.302A3.848 3.848 0 0 0 6.153 7.7a2.388 2.388 0 0 0-.734-.094Zm.02 1.424a1.398 1.398 0 1 1 0 2.796 1.398 1.398 0 0 1 0-2.796zm-2.458 6.792c-.733-.006-1.375.202-1.927.622a2.72 2.72 0 0 0-.95 1.45 2.78 2.78 0 0 0-.09 1.04 2.74 2.74 0 0 0 .695 1.583c.664.578 1.26.85 2 .945 1.42-.005 2.84-.012 4.262-.02h.418c2.277-.003 4.513-.002 6.706.003.148.005.28.003.392-.01.06-.005.091-.031.092-.077a10.656 10.656 0 0 0-.834-.653 488.746 488.746 0 0 1-6.57-4.815.236.236 0 0 0-.14-.047c-1.34-.003-2.691-.01-4.054-.02zm-.19 1.418a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zm13.874.002a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></g></symbol>
+<symbol id="i-googledrive" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></g></symbol>
+<symbol id="i-googlesheets" viewBox="0 0 24 24"><g fill="currentColor"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></g></symbol>
+<symbol id="i-indian-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12" /> <path d="M6 8h12" /> <path d="m6 13 8.5 8" /> <path d="M6 13h3" /> <path d="M9 13c6.667 0 6.667-10 0-10" /></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+<symbol id="i-layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol>
+<symbol id="i-react" viewBox="0 0 24 24"><g fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></g></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-shield-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20" /> <path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71" /> <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+<symbol id="i-tux" viewBox="0 0 64 74"><ellipse cx="32" cy="44" rx="22" ry="27" fill="#1f1b16"/><ellipse cx="32" cy="50" rx="14" ry="19" fill="#fff"/><ellipse cx="32" cy="22" rx="15" ry="14" fill="#1f1b16"/><ellipse cx="26" cy="20" rx="4.2" ry="5" fill="#fff"/><ellipse cx="38" cy="20" rx="4.2" ry="5" fill="#fff"/><circle cx="27" cy="21" r="2" fill="#1f1b16"/><circle cx="37" cy="21" r="2" fill="#1f1b16"/><path d="M25 28 Q32 24 39 28 Q32 35 25 28z" fill="#f2a516"/><ellipse cx="20" cy="69" rx="10" ry="4.5" fill="#f2a516"/><ellipse cx="44" cy="69" rx="10" ry="4.5" fill="#f2a516"/></symbol>
+<symbol id="i-typescript" viewBox="0 0 24 24"><g fill="currentColor"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></g></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Venkatesh Prabu, home"><svg viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg><span>venkatesh<span class="dot">.</span>prabu</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/homelab/">Homelab</a>
+      <a href="/#about">About</a>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap crumb"><a href="/#projects">← cd ..</a><span>~/projects/expense-ledger/</span></div>
+
+<!-- ============ hero ============ -->
+<section class="wrap hero h-hero">
+  <div class="hero-text">
+    <p class="kicker"><span class="cap t-teal">in daily use</span><span class="cap t-lav">Android + web</span><span class="cap t-yel">₹0 a month</span></p>
+    <h1>Expense Ledger, a <mark class="hl">shared money diary</mark><span class="sm">expenses, salary and budgets for a two-person household</span></h1>
+    <p class="lead">We both add expenses from our phones, even with no signal, and see each other's spending and budgets. The laptop shows this month at a glance. Every night a private Google Sheet updates itself, and every week an encrypted backup lands in Drive.</p>
+    <ul class="specs" aria-label="Built with">
+      <li class="sticker" style="--r:-3deg"><svg aria-hidden="true" style="--c:#087EA4"><use href="#i-react"/></svg>React Native</li>
+      <li class="sticker" style="--r:2deg"><svg aria-hidden="true" style="--c:#000"><use href="#i-expo"/></svg>Expo</li>
+      <li class="sticker" style="--r:-2deg"><svg aria-hidden="true" style="--c:#3178C6"><use href="#i-typescript"/></svg>TypeScript</li>
+      <li class="sticker" style="--r:3deg"><svg aria-hidden="true" style="--c:#DD2C00"><use href="#i-firebase"/></svg>Firebase</li>
+      <li class="sticker" style="--r:-1deg"><svg aria-hidden="true" style="--c:#4285F4"><use href="#i-googleappsscript"/></svg>Apps Script</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="https://expense-ledger-browser-demo.web.app/" target="_blank" rel="noopener">Try the live demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="btn btn-yel" href="#map">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a class="btn" href="https://github.com/venkateshprabu08/expense-ledger" target="_blank" rel="noopener">Code</a>
+    </div>
+  </div>
+
+  <figure class="phone-art">
+    <span class="tape teal" aria-hidden="true"></span>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-top"><span>Overview</span><span class="ph-month">this month</span></div>
+      <div class="ph-cards">
+        <div><small>income</small><b>₹1,20,000</b></div>
+        <div><small>spent</small><b>₹13,857</b></div>
+      </div>
+      <div class="ph-budget"><small>budget left</small><b>₹32,143</b><span class="ph-bar"><i style="--w:30%"></i></span></div>
+      <p class="ph-h">by category</p>
+      <ul class="ph-cats">
+        <li><span>Rent</span><i style="--w:100%"></i><b>₹9,600</b></li>
+        <li><span>Groceries</span><i style="--w:22%"></i><b>₹2,154</b></li>
+        <li><span>Fuel</span><i style="--w:12%"></i><b>₹1,120</b></li>
+        <li><span>Internet</span><i style="--w:8%"></i><b>₹799</b></li>
+      </ul>
+      <p class="ph-bill"><svg aria-hidden="true"><use href="#i-bell"/></svg>Home internet due in 3 days</p>
+      <span class="ph-fab">+</span>
+    </div>
+    <figcaption class="hand-note">made-up numbers, same as the live demo ✦</figcaption>
+  </figure>
+</section>
+
+<!-- ============ the map ============ -->
+<section class="wrap section" id="map">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">How it all connects</h2>
+    <p class="sec-sub">Top to bottom: the devices, the offline layer on each one, the free Firebase backend, and the private reports and backups.</p>
+  </div>
+
+  <p class="layer-label reveal">who uses it</p>
+  <div class="who">
+    <article class="who-card t-lav reveal" style="--r:-.8deg">
+      <span class="tape lav" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-smartphone"/></svg></span><span><svg aria-hidden="true"><use href="#i-android"/></svg></span></div>
+      <h3>Our two phones</h3>
+      <p>A signed Android app, installed directly with no Play Store. "Save and add another" makes batch entry quick.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-lav"><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg>Google sign-in</span></div>
+    </article>
+    <article class="who-card t-teal reveal" style="--r:.6deg">
+      <span class="tape teal" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-laptop"/></svg></span><span><svg aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span></div>
+      <h3>The laptop</h3>
+      <p>The same app as a website: a dashboard with this month, last month and a searchable history. It also works offline.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg>Google sign-in</span></div>
+    </article>
+    <article class="who-card t-pink stranger reveal" style="--r:-.5deg">
+      <span class="tape pink" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-users"/></svg></span><span><svg aria-hidden="true"><use href="#i-eye-off"/></svg></span></div>
+      <h3>Any other account</h3>
+      <p>A Google account that isn't one of the two approved ones can sign in, but the database won't show it a single rupee.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-pink"><svg class="icon" aria-hidden="true"><use href="#i-shield-off"/></svg>refused by the rules</span></div>
+    </article>
+  </div>
+
+  <div class="gate reveal">
+    <span class="ic"><svg aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
+    <div><h3>Offline first, on every device</h3><p>each entry is saved on the device, then synced when there's a connection</p></div>
+    <ul aria-label="Local storage">
+      <li class="cap"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>SQLite on Android</li>
+      <li class="cap"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>IndexedDB in the browser</li>
+      <li class="cap"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>pending queue</li>
+    </ul>
+  </div>
+
+  <div class="down reveal" aria-hidden="true"><svg viewBox="0 0 22 46"><use href="#arrow"/></svg><span>syncs with</span></div>
+
+  <div class="server reveal" aria-labelledby="fb-h">
+    <div class="srv-head">
+      <svg class="srv-fb" aria-hidden="true"><use href="#i-firebase"/></svg>
+      <div><h3 id="fb-h">Firebase, free plan</h3><p>Spark plan with billing switched off, so it can never charge</p></div>
+      <ul class="badges" aria-label="Facts">
+        <li class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-indian-rupee"/></svg>₹0, billing unlinked</li>
+        <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>rules tested in an emulator</li>
+      </ul>
+    </div>
+
+    <div class="groups">
+      <section class="grp t-blue" aria-label="Sign-in and hosting">
+        <h4>signs in</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-key-round"/></svg></span><div><b>Firebase Auth</b><small>Google accounts only</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Two members</b><small>one owner, one member</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Hosting</b><small>serves the web app over HTTPS</small></div></li>
+        </ul>
+      </section>
+      <section class="grp t-teal" aria-label="Stores">
+        <h4>stores</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span><div><b>Entries</b><small>amounts as whole paise, IST dates</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><div><b>Budgets and bills</b><small>monthly limits, recurring bills</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><div><b>Full history</b><small>every change kept as its own record</small></div></li>
+        </ul>
+      </section>
+      <section class="grp t-pink" aria-label="Guards">
+        <h4>guards</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><b>Members only</b><small>approved accounts read anything</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-user-round"/></svg></span><div><b>Your own entries</b><small>edit and delete only yours</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-shield-check"/></svg></span><div><b>No silent edits</b><small>every write needs a history record</small></div></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="timer">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+      <div class="t-txt"><b>on a timer</b><small>a private Apps Script with read-only access</small></div>
+      <ul aria-label="Scheduled jobs">
+        <li class="cap t-lav"><svg class="icon" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg>daily · refresh the Google Sheet</li>
+        <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-archive-restore"/></svg>weekly · encrypted Drive backup</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="down reveal" aria-hidden="true"><svg viewBox="0 0 22 46"><use href="#arrow"/></svg><span>lands in the owner's private Google account</span></div>
+
+  <div class="stores">
+    <div class="disk t-teal reveal">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-googlesheets"/></svg></span>
+      <div><h3>Google Sheet</h3><p>refreshed once a day, no app open</p></div>
+      <ul aria-label="Tabs">
+        <li class="cap">transactions</li><li class="cap">monthly totals</li><li class="cap">last refresh</li>
+      </ul>
+    </div>
+    <div class="disk t-lav reveal">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-googledrive"/></svg></span>
+      <div><h3>Drive backups</h3><p>AES-256-GCM encrypted</p></div>
+      <ul aria-label="Backups">
+        <li class="cap">8 weekly copies</li><li class="cap">backup on request</li><li class="cap">tested restore</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ features ============ -->
+<section class="wrap section" id="features">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">What it does</h2>
+    <p class="sec-sub">Small things that make daily money tracking quick and hard to get wrong.</p>
+  </div>
+  <ol class="pipe">
+    <li class="step t-yel reveal" style="--r:-1deg"><svg aria-hidden="true"><use href="#i-wallet"/></svg><h3>budgets</h3><p>An overall limit plus optional category limits, reset on the 1st. Alerts start at 80%.</p></li>
+    <li class="step t-pink reveal" style="--r:.8deg"><svg aria-hidden="true"><use href="#i-calendar-clock"/></svg><h3>bills</h3><p>Recurring bills turn into drafts. Confirm the amount and it's recorded.</p></li>
+    <li class="step t-teal reveal" style="--r:-.6deg"><svg aria-hidden="true"><use href="#i-pin"/></svg><h3>quick add</h3><p>Pin up to 6 saved items, like Lunch or Petrol, for one-tap entry.</p></li>
+    <li class="step t-lav reveal" style="--r:1deg"><svg aria-hidden="true"><use href="#i-copy"/></svg><h3>no doubles</h3><p>Warns about a likely duplicate, and undo works even while offline.</p></li>
+    <li class="step t-blue reveal" style="--r:-.8deg"><svg aria-hidden="true"><use href="#i-layers"/></svg><h3>categories</h3><p>Rename, reorder, merge and archive, without losing old totals.</p></li>
+    <li class="step t-yel reveal" style="--r:.6deg"><svg aria-hidden="true"><use href="#i-download"/></svg><h3>reports</h3><p>Month vs last month, filter by person, and a CSV export for Excel.</p></li>
+  </ol>
+</section>
+
+<!-- ============ sync ============ -->
+<section class="wrap section" id="sync">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">How offline sync stays safe</h2>
+    <p class="sec-sub">Two people, two phones, patchy signal. Nothing is lost and nothing is counted twice.</p>
+  </div>
+  <ol class="duo-steps">
+    <li class="reveal"><b>Save locally.</b> The entry goes into the device's own database and a pending queue, so it survives a restart with no signal.</li>
+    <li class="reveal"><b>Push once.</b> Each change is sent in a transaction that names the revision it expects, with a one-time operation ID. A retry can't apply it twice.</li>
+    <li class="reveal"><b>Pull what changed.</b> A saved cursor fetches only new records, and a small live listener tells the app when to look.</li>
+    <li class="reveal"><b>Show conflicts.</b> If both people edit the same thing, the app shows it for review instead of silently overwriting.</li>
+  </ol>
+</section>
+
+<!-- ============ why ============ -->
+<section class="wrap section" id="why">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Why it's built this way</h2>
+    <p class="sec-sub">The decisions behind the map, and what each one protects.</p>
+  </div>
+  <div class="notes why">
+    <div class="note t-yel reveal" style="--r:-1.5deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-indian-rupee"/></svg>exact money</h3>
+      <p>Amounts are stored as whole paise, never decimals, and dates use Indian time. The totals always match on the phone, the laptop and the Sheet.</p>
+    </div>
+    <div class="note t-pink reveal" style="--r:1.2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-lock"/></svg>privacy in the database</h3>
+      <p>The Firestore rules, not the app, decide who can read and change what. A test runs them in an emulator with both members and a third account.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:-.8deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-archive-restore"/></svg>backups that restore</h3>
+      <p>Encrypted weekly archives, a key kept in two places, and recovery scripts that were drilled into an empty project.</p>
+    </div>
+    <div class="note t-lav reveal" style="--r:1deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-zap"/></svg>₹0 by design</h3>
+      <p>Firebase's Spark plan with billing unlinked, Apps Script, Sheets and Drive. Quotas can pause the cloud, but entries wait safely on the device.</p>
+    </div>
+    <div class="note t-blue reveal" style="--r:-1.2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-android"/></svg>no app store</h3>
+      <p>One Expo codebase builds both apps. The Android app is signed with our own permanent key and updates in place without losing data.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:.8deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-shield-check"/></svg>no secrets in code</h3>
+      <p>Keys, signing files and backups stay out of Git. The scheduled job uses short-lived, read-only credentials. No ads, no AI services, no tracking.</p>
+    </div>
+  </div>
+  <p class="hand-note end-note reveal">The <a href="https://expense-ledger-browser-demo.web.app/" target="_blank" rel="noopener">live demo</a> uses made-up numbers and keeps everything in your own browser. Our real ledger stays private.</p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span class="prompt"><b>visitor@venkateshprabu</b>:~/projects/expense-ledger$ <span class="cursor" aria-hidden="true"></span></span>
+    <span><a href="/">cd ~</a> · © 2026 Venkatesh Prabu</span>
+  </div>
+</footer>
+</body>
+</html>
