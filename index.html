@@ -202,7 +202,7 @@
         <div class="screen"><span class="d">visitor@venkateshprabu:~$</span> whoami
 Venkatesh Prabu
 <span class="d">visitor@venkateshprabu:~$</span> ls projects/
-music-streaming/  homelab/  photobooth/
+music-streaming/  homelab/  photobooth/  bmca-mda/
 <span class="d">visitor@venkateshprabu:~$</span> <span class="cursor"></span><span class="v1">v1 was all terminal :)</span></div>
       </div>
       <div class="proj-meta"><span class="file">~/projects/portfolio-site/</span><span class="cap t-blue">you're here</span></div>
@@ -234,6 +234,32 @@ music-streaming/  homelab/  photobooth/
         </ul>
         <div class="proj-links">
           <a class="btn btn-yel" href="/photobooth/">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj wide reveal" style="--r:-.4deg">
+      <span class="tape teal" aria-hidden="true"></span>
+      <div class="term" aria-label="Terminal showing the model's test results">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/projects/bmca-mda/results</span></div>
+<pre class="term-body"><span class="p">$</span> cat final_test_metrics.txt
+<span class="d"># held-out 20% test set, leak-free</span>
+<span class="k">AUC</span>         0.983
+<span class="k">AUPR</span>        0.984
+<span class="k">F1</span>          0.938
+<span class="k">MCC</span>         0.875
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+      </div>
+      <div>
+        <div class="proj-meta"><span class="file">~/projects/bmca-mda/</span><span class="cap t-yel">paper under review</span></div>
+        <h3>BMCA-MDA, my final-year research</h3>
+        <p>A deep learning model that predicts which metabolites are linked to which diseases. It reads four graph views of the data with a multi-kernel GCN and fuses them with matrix-factorisation features through cross-attention. It's tested on a strict leak-free split. Built with Arjun B R, guided by Dr S Amutha.</p>
+        <ul class="tags">
+          <li class="cap t-pink">PyTorch</li><li class="cap t-blue">PyTorch Geometric</li><li class="cap t-lav">GCN</li><li class="cap t-teal">cross-attention</li><li class="cap t-yel">AUC 0.983</li>
+        </ul>
+        <div class="proj-links">
+          <a class="btn btn-yel" href="/bmca-mda/">How the model works <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <a class="btn" href="https://github.com/venkateshprabu08/bmca-mda" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
     </article>

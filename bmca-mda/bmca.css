@@ -1,0 +1,63 @@
+/* /bmca-mda/ page extras, on top of /home.css, /homelab/homelab.css and /photobooth/photobooth.css */
+
+/* hero: the results in a terminal */
+.score-card { position: relative; justify-self: center; margin: 0; width: min(380px, 100%); display: grid; gap: 16px; }
+.score-card .term { transform: rotate(1.5deg); transition: transform .3s; font: 500 14px/1.55 var(--mono); }
+.score-card:hover .term { transform: rotate(0deg) translateY(-4px); }
+.score-card .tape { top: -14px; left: 50%; margin-left: -52px; transform: rotate(-3deg); z-index: 2; }
+.score-card figcaption { font-size: 19px; text-align: center; }
+
+/* the architecture figure, framed like a print */
+.fig {
+  position: relative; display: block;
+  background: #fff; padding: 16px 16px 0;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(31, 27, 22, .06);
+  transform: rotate(-.4deg);
+  text-decoration: none;
+  margin-bottom: 46px;
+  transition: transform .3s;
+}
+.fig:hover { transform: rotate(0deg) translateY(-3px); }
+.fig img { display: block; width: 100%; height: auto; }
+.fig .caption { display: block; text-align: center; font: 700 24px/1 var(--hand); padding: 14px 0 16px; }
+.fig .tape { top: -14px; left: 50%; margin-left: -52px; transform: rotate(2deg); }
+
+.pipe.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* comparison table on a sheet */
+.cmp { position: relative; background: var(--sheet); border-radius: 6px; box-shadow: var(--shadow); padding: 30px 26px 22px; overflow-x: auto; margin-bottom: 36px; }
+.cmp .tape { top: -13px; right: 60px; transform: rotate(3deg); }
+.cmp table { width: 100%; border-collapse: collapse; min-width: 620px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1.5px dashed var(--line); font-size: 15px; }
+.cmp thead th { font: 700 24px/1 var(--hand); border-bottom: 2px solid var(--ink); }
+.cmp thead th:last-child { color: var(--teal-i); }
+.cmp tbody th { font: 500 13px/1.4 var(--mono); color: var(--ink-2); white-space: nowrap; }
+.cmp td:last-child { background: color-mix(in srgb, var(--teal-f) 30%, transparent); }
+.cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+
+/* team credit */
+.credit {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px 22px;
+  background: var(--lav-f);
+  border: 2.5px solid var(--ink); border-radius: var(--wobble);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 24px 28px;
+}
+.credit > div { flex: 1 1 420px; }
+.credit .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--sheet); color: var(--lav-i); border: 1.5px solid var(--lav-i); flex: none; }
+.credit .ic svg { width: 30px; height: 30px; }
+.credit h3 { font: 700 36px/1 var(--hand); margin-bottom: 6px; }
+.credit p { margin: 0; font-size: 16.5px; }
+
+@media (max-width: 1080px) {
+  .pipe.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pipe.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fig { padding: 10px 10px 0; }
+  .credit { padding: 20px 18px; border-radius: 16px; }
+  .score-card .term { font-size: 12.5px; }
+}
+@media (max-width: 420px) {
+  .pipe.five { grid-template-columns: minmax(0, 1fr); }
+}
