@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Booth · Venkatesh Prabu</title>
+  <meta name="description" content="How my private photo booth app works: who can get in, what runs on Cloudflare, what happens on your device, and the two-laptop Together booth.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta property="og:title" content="Photo Booth, a private booth for two · Venkatesh Prabu">
+  <meta property="og:description" content="A private photo booth web app for two people: filters, frames, strips, GIFs and a live two-laptop booth, on Cloudflare's free tier.">
+  <meta property="og:url" content="https://venkateshprabu.me/photobooth/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/homelab/homelab.css">
+  <link rel="stylesheet" href="/photobooth/photobooth.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/home.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Icons: Simple Icons (CC0) and Lucide (ISC licence) -->
+<symbol id="arrow" viewBox="0 0 22 46"><path d="M11 3 C 8 14, 14 24, 11 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 33 L11 41 L17 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+<symbol id="i-cloudflareworkers" viewBox="0 0 24 24"><g fill="currentColor"><path d="m8.213.063 8.879 12.136-8.67 11.739h2.476l8.665-11.735-8.89-12.14Zm4.728 0 9.02 11.992-9.018 11.883h2.496L24 12.656v-1.199L15.434.063ZM7.178 2.02.01 11.398l-.01 1.2 7.203 9.644 1.238-1.676-6.396-8.556 6.361-8.313Z"/></g></symbol>
+<symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol>
+<symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M7 3v18" /> <path d="M3 7.5h4" /> <path d="M3 12h18" /> <path d="M3 16.5h4" /> <path d="M17 3v18" /> <path d="M17 7.5h4" /> <path d="M17 16.5h4" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /> <path d="M8.5 2h7" /> <path d="M7 16h10" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="i-hard-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <line x1="6" x2="6.01" y1="16" y2="16" /> <line x1="10" x2="10.01" y1="16" y2="16" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+<symbol id="i-images" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22H4a2 2 0 0 1-2-2V6" /><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" /><circle cx="12" cy="8" r="2" /><rect width="16" height="16" x="6" y="2" rx="2" /></symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+<symbol id="i-map-pin-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.75 7.09a3 3 0 0 1 2.16 2.16" /> <path d="M17.072 17.072c-1.634 2.17-3.527 3.912-4.471 4.727a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 1.432-4.568" /> <path d="m2 2 20 20" /> <path d="M8.475 2.818A8 8 0 0 1 20 10c0 1.183-.31 2.377-.81 3.533" /> <path d="M9.13 9.13a3 3 0 0 0 3.74 3.74" /></symbol>
+<symbol id="i-radio-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /> <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /> <circle cx="12" cy="9" r="2" /> <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /> <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /> <path d="M9.5 18h5" /> <path d="m8 22 4-11 4 11" /></symbol>
+<symbol id="i-react" viewBox="0 0 24 24"><g fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></g></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-shield-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20" /> <path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71" /> <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+<symbol id="i-sticker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z" /> <path d="M14 3v4a2 2 0 0 0 2 2h4" /> <path d="M8 13h.01" /> <path d="M16 13h.01" /> <path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" /></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol>
+<symbol id="i-tux" viewBox="0 0 64 74"><ellipse cx="32" cy="44" rx="22" ry="27" fill="#1f1b16"/><ellipse cx="32" cy="50" rx="14" ry="19" fill="#fff"/><ellipse cx="32" cy="22" rx="15" ry="14" fill="#1f1b16"/><ellipse cx="26" cy="20" rx="4.2" ry="5" fill="#fff"/><ellipse cx="38" cy="20" rx="4.2" ry="5" fill="#fff"/><circle cx="27" cy="21" r="2" fill="#1f1b16"/><circle cx="37" cy="21" r="2" fill="#1f1b16"/><path d="M25 28 Q32 24 39 28 Q32 35 25 28z" fill="#f2a516"/><ellipse cx="20" cy="69" rx="10" ry="4.5" fill="#f2a516"/><ellipse cx="44" cy="69" rx="10" ry="4.5" fill="#f2a516"/></symbol>
+<symbol id="i-typescript" viewBox="0 0 24 24"><g fill="currentColor"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></g></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol>
+<symbol id="i-wand-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol>
+<symbol id="i-webcam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="8" /> <circle cx="12" cy="10" r="3" /> <path d="M7 22h10" /> <path d="M12 22v-4" /></symbol>
+<symbol id="i-webrtc" viewBox="0 0 24 24"><g fill="currentColor"><path d="M11.9998.3598c-2.8272 0-5.1456 2.1733-5.3793 4.94a5.4117 5.4117 0 00-1.2207-.1401C2.418 5.1597 0 7.5779 0 10.5603c0 2.2203 1.341 4.1274 3.2568 4.957a5.3734 5.3734 0 00-.7372 2.7227c0 2.9823 2.4175 5.4002 5.4002 5.4002 1.6627 0 3.1492-.7522 4.1397-1.934.9906 1.1818 2.4773 1.934 4.1398 1.934 2.983 0 5.4004-2.418 5.4004-5.4002 0-.9719-.258-1.883-.7073-2.6708C22.7283 14.7068 24 12.8418 24 10.6795c0-2.9823-2.4175-5.4006-5.3998-5.4006-.417 0-.8223.049-1.2121.1384C17.2112 2.5949 14.867.3598 11.9998.3598zm-5.717 6.8683h10.5924c.7458 0 1.352.605 1.352 1.3487v7.6463c0 .7438-.6062 1.3482-1.352 1.3482h-3.6085l-7.24 3.5491 1.1008-3.5491h-.8447c-.7458 0-1.3522-.6044-1.3522-1.3482V8.5768c0-.7438.6064-1.3487 1.3522-1.3487Z"/></g></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Venkatesh Prabu, home"><svg viewBox="0 0 64 74" aria-hidden="true"><use href="#i-tux"/></svg><span>venkatesh<span class="dot">.</span>prabu</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/homelab/">Homelab</a>
+      <a href="/#about">About</a>
+      <a class="nav-cta" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="wrap crumb"><a href="/#projects">← cd ..</a><span>~/projects/photobooth/</span></div>
+
+<!-- ============ hero ============ -->
+<section class="wrap hero h-hero">
+  <div class="hero-text">
+    <p class="kicker"><span class="cap t-pink">private</span><span class="cap t-lav">for two people</span><span class="cap t-teal">$0 a month</span></p>
+    <h1>Photo Booth, a <mark class="hl">private booth</mark> for two<span class="sm">a web app that turns a laptop into a photo booth</span></h1>
+    <p class="lead">Step in, hear 3 · 2 · 1, get a flash, pick a look and a frame, and the photo lands in a shared scrapbook. In the Together booth, two laptops in different places take one photo with both people in it. Nobody else can even load the page.</p>
+    <ul class="specs" aria-label="Built with">
+      <li class="sticker" style="--r:-3deg"><svg aria-hidden="true" style="--c:#087EA4"><use href="#i-react"/></svg>React 19</li>
+      <li class="sticker" style="--r:2deg"><svg aria-hidden="true" style="--c:#3178C6"><use href="#i-typescript"/></svg>TypeScript</li>
+      <li class="sticker" style="--r:-2deg"><svg aria-hidden="true" style="--c:#F38020"><use href="#i-cloudflareworkers"/></svg>Cloudflare Workers</li>
+      <li class="sticker" style="--r:3deg"><svg aria-hidden="true" style="--c:#333"><use href="#i-webrtc"/></svg>WebRTC</li>
+      <li class="sticker" style="--r:-1deg">WebGL2</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="#map">See how it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a class="btn btn-yel" href="#built">What's built <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    </div>
+  </div>
+
+  <figure class="strip-art">
+    <span class="tape pink" aria-hidden="true"></span>
+    <div class="booth-strip" aria-hidden="true">
+      <div class="shot s1"><svg viewBox="0 0 100 75"><rect width="100" height="75" fill="#f7c59f"/><circle cx="72" cy="24" r="12" fill="#fff3d6"/><path d="M0 52 C 22 42, 44 48, 60 52 S 88 46, 100 50 V75 H0z" fill="#e07a5f"/><path d="M0 62 C 30 56, 60 66, 100 60 V75 H0z" fill="#3d405b"/></svg></div>
+      <div class="shot s2"><svg viewBox="0 0 100 75"><rect width="100" height="75" fill="#cfe8e2"/><g fill="#f28482"><path d="M30 30c-4-7-14-3-10 4l10 10 10-10c4-7-6-11-10-4z"/><path d="M66 22c-3-5-10-2-7 3l7 7 7-7c3-5-4-8-7-3z" opacity=".7"/><path d="M74 48c-2-4-8-2-6 2l6 6 6-6c2-4-4-6-6-2z" opacity=".5"/></g></svg></div>
+      <div class="shot s3"><svg viewBox="0 0 100 75"><rect width="100" height="75" fill="#2b2d42"/><g fill="#ffd166"><circle cx="18" cy="16" r="2"/><circle cx="40" cy="10" r="1.4"/><circle cx="62" cy="20" r="2.2"/><circle cx="84" cy="12" r="1.6"/><circle cx="30" cy="34" r="1.2"/><circle cx="76" cy="36" r="1.4"/></g><path d="M0 60 L18 44 L32 54 L52 36 L70 52 L84 42 L100 54 V75 H0z" fill="#8d99ae"/></svg></div>
+      <div class="shot s4"><svg viewBox="0 0 100 75"><rect width="100" height="75" fill="#fde2e4"/><g stroke="#6d597a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M22 20 l6 6 M28 20 l-6 6"/><path d="M70 50 l6 6 M76 50 l-6 6"/></g><g fill="#b5838d"><circle cx="50" cy="30" r="5"/><circle cx="30" cy="54" r="3.5"/><circle cx="80" cy="22" r="3"/></g></svg></div>
+      <span class="stamp">07 10 '26</span>
+    </div>
+    <figcaption class="hand-note">drawings, not real photos: those stay private ✦</figcaption>
+  </figure>
+</section>
+
+<!-- ============ the map ============ -->
+<section class="wrap section" id="map">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">How it all connects</h2>
+    <p class="sec-sub">Top to bottom: who tries to get in, the gate at Cloudflare's edge, the one small server, and where photos are kept.</p>
+  </div>
+
+  <p class="layer-label reveal">who tries to get in</p>
+  <div class="who">
+    <article class="who-card t-lav reveal" style="--r:-.8deg">
+      <span class="tape lav" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-laptop"/></svg></span><span><svg aria-hidden="true"><use href="#i-smartphone"/></svg></span></div>
+      <h3>The two of us</h3>
+      <p>Each of us opens the booth in a browser on a MacBook or phone. It can sit on the home screen like an app.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-lav"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>HTTPS + one-time email code</span></div>
+    </article>
+    <article class="who-card t-teal reveal" style="--r:.6deg">
+      <span class="tape teal" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-video"/></svg></span><span><svg aria-hidden="true"><use href="#i-laptop"/></svg></span></div>
+      <h3>Together, apart</h3>
+      <p>In the Together booth we're in different places, see each other live and take one photo together.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-radio-tower"/></svg>WebSocket to the room</span></div>
+    </article>
+    <article class="who-card t-pink stranger reveal" style="--r:-.5deg">
+      <span class="tape pink" aria-hidden="true"></span>
+      <div class="ics"><span><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span><svg aria-hidden="true"><use href="#i-eye-off"/></svg></span></div>
+      <h3>Anyone else</h3>
+      <p>Someone who finds the link can't load the page, the scripts, the API or a single photo.</p>
+      <div class="via"><svg viewBox="0 0 22 46" aria-hidden="true"><use href="#arrow"/></svg><span class="cap t-pink"><svg class="icon" aria-hidden="true"><use href="#i-shield-off"/></svg>stopped at the gate</span></div>
+    </article>
+  </div>
+
+  <div class="gate reveal">
+    <span class="ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+    <div><h3>Cloudflare Access, the gate</h3><p>runs at Cloudflare's edge, before any of my code</p></div>
+    <ul aria-label="What the gate does">
+      <li class="cap"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>only 2 emails allowed</li>
+      <li class="cap"><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg>no passwords at all</li>
+      <li class="cap"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>sessions last 30 days</li>
+    </ul>
+  </div>
+
+  <div class="down reveal" aria-hidden="true"><svg viewBox="0 0 22 46"><use href="#arrow"/></svg><span>signed-in requests go to</span></div>
+
+  <!-- the worker -->
+  <div class="server reveal" aria-labelledby="wk-h">
+    <div class="srv-head">
+      <svg class="srv-cf" aria-hidden="true"><use href="#i-cloudflareworkers"/></svg>
+      <div><h3 id="wk-h">the Worker</h3><p>one small Cloudflare Worker serves the app and a JSON API</p></div>
+      <ul class="badges" aria-label="Facts">
+        <li class="cap t-teal"><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg>no keys in the browser</li>
+        <li class="cap t-yel"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>free tier, never billed</li>
+      </ul>
+    </div>
+
+    <div class="groups">
+      <section class="grp t-blue" aria-label="Serves">
+        <h4>serves</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-react"/></svg></span><div><b>The app</b><small>React, served as static files</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-server"/></svg></span><div><b>The API</b><small>memories, storage, export, settings</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-images"/></svg></span><div><b>Photos</b><small>streamed from R2, sandboxed</small></div></li>
+        </ul>
+      </section>
+      <section class="grp t-teal" aria-label="Checks">
+        <h4>checks</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-key-round"/></svg></span><div><b>Who you are</b><small>verifies the gate's signed token</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-user-round"/></svg></span><div><b>Is it yours</b><small>every query scoped to you</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-shield-check"/></svg></span><div><b>Is it a real photo</b><small>file type, size, no GPS data</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span><div><b>Is there room</b><small>stops at 9 GB, under the free 10</small></div></li>
+        </ul>
+      </section>
+      <section class="grp t-pink" aria-label="Together room">
+        <h4>together room</h4>
+        <ul>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Who's here</b><small>lights up the other's home screen</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-timer"/></svg></span><div><b>Shoot at T</b><small>one clock, both count down</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><div><b>Swap the photos</b><small>passed along, never stored</small></div></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><b>First save wins</b><small>one print, saved for both</small></div></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="timer">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+      <div class="t-txt"><b>on a timer</b><small>a daily cron job, inside the Worker</small></div>
+      <ul aria-label="Scheduled jobs">
+        <li class="cap t-lav"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg>03:17 UTC · empties trash older than 30 days</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="down reveal" aria-hidden="true"><svg viewBox="0 0 22 46"><use href="#arrow"/></svg><span>everything is kept in</span></div>
+
+  <div class="stores">
+    <div class="disk t-yel reveal">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-database"/></svg></span>
+      <div><h3>D1 database</h3><p>SQLite: who owns what</p></div>
+      <ul aria-label="Tables">
+        <li class="cap">users</li><li class="cap">photos</li><li class="cap">memories + edit recipes</li><li class="cap">favourites</li>
+      </ul>
+    </div>
+    <div class="disk t-lav reveal">
+      <span class="ic"><svg aria-hidden="true"><use href="#i-hard-drive"/></svg></span>
+      <div><h3>R2 bucket</h3><p>private: no public link</p></div>
+      <ul aria-label="Files">
+        <li class="cap">originals</li><li class="cap">edits</li><li class="cap">thumbnails</li><li class="cap">GIFs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ on the device ============ -->
+<section class="wrap section" id="device">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">What happens on your device</h2>
+    <p class="sec-sub">All the photo work runs in the browser. Only the finished files go up, and the Worker checks them again.</p>
+  </div>
+  <ol class="pipe">
+    <li class="step t-pink reveal" style="--r:-1deg"><span class="n">1</span><svg aria-hidden="true"><use href="#i-webcam"/></svg><h3>shoot</h3><p>The screen glows warm, then flashes. A burst of 4 frames, and the sharpest one is kept.</p></li>
+    <li class="step t-teal reveal" style="--r:.8deg"><span class="n">2</span><svg aria-hidden="true"><use href="#i-map-pin-off"/></svg><h3>clean</h3><p>Redrawn on a canvas, which removes the hidden location data (EXIF and GPS).</p></li>
+    <li class="step t-lav reveal" style="--r:-.6deg"><span class="n">3</span><svg aria-hidden="true"><use href="#i-wand-sparkles"/></svg><h3>look</h3><p>One WebGL2 shader: 24 looks plus sliders, live on the camera at 60 fps.</p></li>
+    <li class="step t-yel reveal" style="--r:1deg"><span class="n">4</span><svg aria-hidden="true"><use href="#i-sticker"/></svg><h3>compose</h3><p>33 frames, 41 hand-drawn stickers, text, photo strips and collages.</p></li>
+    <li class="step t-blue reveal" style="--r:-.8deg"><span class="n">5</span><svg aria-hidden="true"><use href="#i-film"/></svg><h3>export</h3><p>JPEG or PNG, or an animated GIF built in a background worker.</p></li>
+    <li class="step t-pink reveal" style="--r:.6deg"><span class="n">6</span><svg aria-hidden="true"><use href="#i-cloud"/></svg><h3>save</h3><p>One upload for the original, the edit and the thumbnail, all or nothing.</p></li>
+  </ol>
+  <p class="hand-note end-note reveal">No photo is ever edited on a server. That's better for privacy, and the free Worker only gets 10 ms of CPU per request anyway.</p>
+</section>
+
+<!-- ============ together ============ -->
+<section class="wrap section" id="together">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">The Together booth</h2>
+    <p class="sec-sub">Two laptops in different places, one countdown, one print with both of us in it.</p>
+  </div>
+
+  <div class="duo reveal" aria-label="Diagram: each laptop talks to the room; live video goes directly between the laptops">
+    <div class="end t-lav"><span class="ic"><svg aria-hidden="true"><use href="#i-laptop"/></svg></span><b>laptop A</b><small>own camera, full resolution</small></div>
+    <div class="wire"><span class="cap t-teal">WebSocket</span></div>
+    <div class="room t-pink"><span class="ic"><svg aria-hidden="true"><use href="#i-radio-tower"/></svg></span><b>the room</b><small>a Durable Object on Cloudflare. It keeps time; it never keeps photos.</small></div>
+    <div class="wire"><span class="cap t-teal">WebSocket</span></div>
+    <div class="end t-lav"><span class="ic"><svg aria-hidden="true"><use href="#i-laptop"/></svg></span><b>laptop B</b><small>own camera, full resolution</small></div>
+    <div class="p2p"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>live video goes laptop to laptop: WebRTC, peer to peer, encrypted</div>
+  </div>
+
+  <ol class="duo-steps">
+    <li class="reveal"><b>Sync the clocks.</b> Each laptop pings the room 5 times and keeps the best answer, so both know the room's time.</li>
+    <li class="reveal"><b>Shoot at T.</b> The room says "shoot at this moment". Both count down, glow and flash together.</li>
+    <li class="reveal"><b>Swap.</b> Each laptop takes its own full-resolution photo, and the two photos cross over through the room.</li>
+    <li class="reveal"><b>Same print.</b> Both laptops build the identical print, with names and a date stamp. The first one to press Save keeps it for both.</li>
+  </ol>
+  <p class="hand-note end-note reveal">Tested with two headless Chrome windows and one connection slowed to about 160 kbit/s: a 10-shot strip still finishes on both, at about 5 seconds a shot.</p>
+</section>
+
+<!-- ============ what's built ============ -->
+<section class="wrap section" id="built">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">What's built</h2>
+    <p class="sec-sub">Planned in 12 phases, from the research to the deploy. All of them are done and running.</p>
+  </div>
+
+  <ul class="numbers reveal" aria-label="By the numbers">
+    <li class="sticker" style="--r:-3deg"><b>115</b> automated tests</li>
+    <li class="sticker" style="--r:2deg"><b>24</b> looks</li>
+    <li class="sticker" style="--r:-2deg"><b>33</b> frames</li>
+    <li class="sticker" style="--r:3deg"><b>41</b> stickers</li>
+    <li class="sticker" style="--r:-1deg"><b>16</b> strip + collage layouts</li>
+    <li class="sticker" style="--r:2deg"><b>$0</b> a month</li>
+  </ul>
+
+  <div class="phases reveal">
+    <span class="tape lav" aria-hidden="true"></span>
+    <ol>
+      <li><b>Research</b><span>compared 5 free backends, picked Cloudflare</span></li>
+      <li><b>Foundation</b><span>React + TypeScript app, Worker, database schema</span></li>
+      <li><b>Sign-in and privacy</b><span>the gate, token checks, security headers</span></li>
+      <li><b>The booth</b><span>camera, countdown, booth light, flash, save</span></li>
+      <li><b>Together booth</b><span>live video, one countdown, one shared print</span></li>
+      <li><b>Editor</b><span>filters, crop, frames, text, stickers, undo</span></li>
+      <li><b>Strips and collages</b><span>made from photos you already have</span></li>
+      <li><b>GIFs</b><span>2 to 20 photos, 5 transitions</span></li>
+      <li><b>Gallery</b><span>favourites, sharing, trash, export as ZIP</span></li>
+      <li><b>Polish</b><span>settings, page transitions, accessibility, home-screen icon</span></li>
+      <li><b>Security review</b><span>a live "stranger" test, header scan, code audit</span></li>
+      <li><b>Deploy</b><span>runbook: logs, rollback, lockdown, staying free</span></li>
+    </ol>
+    <div class="next">
+      <h3>next</h3>
+      <ul>
+        <li>Video memories (waiting for Safari to fully support WebCodecs)</li>
+        <li>Albums and tags</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ why ============ -->
+<section class="wrap section" id="why">
+  <div class="sec-head reveal">
+    <h2 class="hand-h">Why it's built this way</h2>
+    <p class="sec-sub">The decisions behind the map, and what each one protects.</p>
+  </div>
+  <div class="notes why">
+    <div class="note t-pink reveal" style="--r:-1.5deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-lock"/></svg>locked at the edge</h3>
+      <p>Cloudflare Access blocks every request before my code runs. The Worker still checks the signed token itself, so one wrong setting can't open it up.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:1.2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-key-round"/></svg>no secrets</h3>
+      <p>The browser holds no keys and the Worker reaches the database through bindings. Sign-in is a one-time email code, so there's no password to leak.</p>
+    </div>
+    <div class="note t-lav reveal" style="--r:-.8deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-map-pin-off"/></svg>no location leaks</h3>
+      <p>Photos lose their hidden GPS data in the browser. If one somehow still has it, the server refuses to store it.</p>
+    </div>
+    <div class="note t-yel reveal" style="--r:1deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-zap"/></svg>$0 by design</h3>
+      <p>Supabase pauses after a week idle and Firebase storage needs a card with no cap. Cloudflare stops at its free limits, and the app stops new saves at 9 GB.</p>
+    </div>
+    <div class="note t-blue reveal" style="--r:-1.2deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-flask-conical"/></svg>tested both ways</h3>
+      <p>A privacy test checks every action from both people's side. Bugs were planted on purpose to prove the tests catch them, and they did.</p>
+    </div>
+    <div class="note t-teal reveal" style="--r:.8deg"><span class="pin" aria-hidden="true"></span>
+      <h3><svg aria-hidden="true"><use href="#i-layers"/></svg>edits never destroy</h3>
+      <p>The original is never changed. Each edit is saved as a recipe next to the result, so it can be reopened and changed later.</p>
+    </div>
+  </div>
+  <p class="hand-note end-note reveal">This one is private: it's built for two people, so there's no public demo and the code isn't public. I'm happy to walk through it on a call.</p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span class="prompt"><b>visitor@venkateshprabu</b>:~/projects/photobooth$ <span class="cursor" aria-hidden="true"></span></span>
+    <span><a href="/">cd ~</a> · © 2026 Venkatesh Prabu</span>
+  </div>
+</footer>
+</body>
+</html>

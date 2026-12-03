@@ -491,3 +491,9 @@ mark.hl {
   .hero-card .tux-peek { right: -14px; width: 56px; }
   .face.back .term-body { font-size: 10px; padding: 14px 12px; }
 }
+
+/* photo booth card: a drawn strip, laid sideways */
+.pb-strip { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #fff; padding: 10px 10px 34px; box-shadow: var(--shadow), 0 0 0 1px rgba(31, 27, 22, .06); transform: rotate(-1.5deg); }
+.pb-strip div { aspect-ratio: 3 / 4; overflow: hidden; }
+.pb-strip svg { display: block; width: 100%; height: 100%; }
+.pb-strip > span { position: absolute; right: 12px; bottom: 10px; font: 600 13px/1 var(--mono); letter-spacing: 1px; color: #e8642c; }
